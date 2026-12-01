@@ -12,12 +12,12 @@
    "opened_time": "15:50 ET",
    "open_under": 140.21,
    "open_under_note": "Yahoo 1m bar close 15:50 ET 11/13 (fill ~3:50 PM per Dave)",
-   "bid": 7.35,
-   "ask": 7.5,
-   "last": 7.43,
-   "mark": 7.425,
-   "iv": 54.2,
-   "delta": -0.5208
+   "bid": 7.5,
+   "ask": 7.75,
+   "last": 7.17,
+   "mark": 7.625,
+   "iv": 53.7,
+   "delta": -0.5336
   }
  ],
  "closed": [
@@ -270,41 +270,41 @@
  ],
  "market": {
   "SPCX": {
-   "spot": 138.0,
+   "spot": 137.5,
    "prev": 137.92,
-   "iv30": 50.504,
+   "iv30": 50.226,
    "atm": {
-    "iv": 50.5,
-    "strike": 140.0,
+    "iv": 51.0,
+    "strike": 135.0,
     "exp": "2026-12-31"
    },
    "iv_rank": null,
-   "ts": "2026-12-01 20:30:47"
+   "ts": "2026-12-01 21:00:00"
   },
   "TSLA": {
-   "spot": 422.53,
+   "spot": 424.46,
    "prev": 413.73,
-   "iv30": 42.919,
+   "iv30": 43.009,
    "atm": {
-    "iv": 43.0,
+    "iv": 43.1,
     "strike": 425.0,
     "exp": "2026-12-31"
    },
    "iv_rank": null,
-   "ts": "2026-12-01 20:30:56"
+   "ts": "2026-12-01 21:00:00"
   }
  },
- "refreshed_utc": "2026-12-01 20:30:56Z",
- "refreshed_run": "2026-12-01T20:30:57.641342+00:00",
+ "refreshed_utc": "2026-12-01 21:00:00Z",
+ "refreshed_run": "2026-12-01T21:22:52.080738+00:00",
  "redeploy": {
-  "as_of": "2026-12-01 20:30:47",
+  "as_of": "2026-12-01 21:00:00",
   "candidate": {
    "strike": 140.0,
    "exp": "2026-12-31",
    "dte": 30,
    "bid": 8.65,
-   "delta": -0.504,
-   "iv": 50.5,
+   "delta": -0.515,
+   "iv": 49.4,
    "ann": 75.2
   },
   "note": "bid-based; 30-45 DTE; 0.40-0.55\u0394"
@@ -320,28 +320,6 @@
    "basis": 141.35,
    "src": "2\u00d7 6 Nov 152.5P (sold 9/29 @ 11.15)",
    "note": "assigned (reported Nov 6)"
-  },
-  {
-   "id": "SPCX-ASG-150",
-   "ticker": "SPCX",
-   "shares": 600,
-   "assigned": "2026-11-06",
-   "strike": 150.0,
-   "credit": 9.75,
-   "basis": 140.25,
-   "src": "6\u00d7 6 Nov 150P (sold 10/20 @ 9.75)",
-   "note": "assigned (reported Nov 6)"
-  },
-  {
-   "id": "SPCX-ASG-160",
-   "ticker": "SPCX",
-   "shares": 200,
-   "assigned": "2026-11-20",
-   "strike": 160.0,
-   "credit": 12.0,
-   "basis": 148.0,
-   "src": "2\u00d7 20 Nov 160P (sold 10/13 @ 12.00)",
-   "note": "assigned early (reported Nov 20 AM)"
   },
   {
    "id": "SPCX-ASG-150-1127",
@@ -375,6 +353,66 @@
    "basis": 137.5,
    "src": "3\u00d7 27 Nov 150P (sold 10/22 @ 12.50)",
    "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)"
+  }
+ ],
+ "merger_swaps": [
+  {
+   "id": "SWAP-2026-12-01",
+   "status": "open",
+   "opened": "2026-12-01",
+   "note": "Merger repositioning \u00b7 interruption of the wheel, still counts toward income goals until sold or converted",
+   "sold": [
+    {
+     "ticker": "SPCX",
+     "shares": 600,
+     "from_id": "SPCX-ASG-150",
+     "assigned": "2026-11-06",
+     "strike": 150.0,
+     "credit": 9.75,
+     "basis": 140.25,
+     "price": 137.75,
+     "time": "15:57 ET",
+     "realized": -1500.0,
+     "src": "6\u00d7 6 Nov 150P (sold 10/20 @ 9.75)"
+    },
+    {
+     "ticker": "SPCX",
+     "shares": 200,
+     "from_id": "SPCX-ASG-160",
+     "assigned": "2026-11-20",
+     "strike": 160.0,
+     "credit": 12.0,
+     "basis": 148.0,
+     "price": 137.75,
+     "time": "15:57 ET",
+     "realized": -2050.0,
+     "src": "2\u00d7 20 Nov 160P (sold 10/13 @ 12.00)"
+    }
+   ],
+   "bought": {
+    "ticker": "TSLA",
+    "shares": 275,
+    "price": 424.7,
+    "time": "15:58 ET",
+    "cost": 116792.5
+   },
+   "spcx_proceeds": 110200.0,
+   "spcx_basis_sold": 113750.0,
+   "realized_spcx": -3550.0,
+   "extra_cash": 6592.5,
+   "combined_basis": 120342.5,
+   "basis_per_share": 437.61,
+   "entry_ratio": 3.083,
+   "tax_note": "Tax: realized loss \u2212$3,550 on sale. Likely WASH SALE: 600 SPCX acquired Nov 25 (within 30 days before) and any Dec 18 140P assignment (within 30 days after) are replacement shares, so the loss is likely disallowed and added to the replacement lots' basis. Confirm with CPA.",
+   "collateral_note": "TSLA shares can secure puts only via margin or portfolio margin. In a cash account, CSPs need cash. Free cash is UNKNOWN."
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-12-01",
+   "tag": "Merger swap",
+   "tk": "SPCX",
+   "note": "Sold 800 SPCX @ $137.75 (3:57 PM ET): 600 from the Nov 6 $150P lot (net basis $140.25, \u2212$1,500) and 200 from the Nov 20 $160P lot (net basis $148.00, \u2212$2,050). Bought 275 TSLA @ $424.70 (3:58 PM ET), cost $116,792.50. Extra cash used $6,592.50. Combined basis $120,342.50 ($437.61/sh). Realized SPCX P/L \u2212$3,550 is held out of wheel-income totals (see tax note)."
   }
  ]
 }

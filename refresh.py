@@ -43,8 +43,13 @@ def cboe_fresh(ts):
 data = json.loads((D / "data.json").read_text())
 today = datetime.date.today()
 mk = data.setdefault("market", {})
-# Always refresh TSLA + SPCX market header (Dave keeps TSLA listed with no open put)
-tickers = sorted({p["ticker"] for p in data["positions"]} | {"TSLA", "SPCX"})
+# Always refresh TSLA + SPCX market header (assigned lots, merger-swap window, and TSLA even with no open put)
+tickers = {p["ticker"] for p in data.get("positions") or []} | {"TSLA", "SPCX"}
+tickers |= {a["ticker"] for a in data.get("assigned") or [] if a.get("ticker")}
+for sw in data.get("merger_swaps") or []:
+    if (sw.get("bought") or {}).get("ticker"): tickers.add(sw["bought"]["ticker"])
+    tickers |= {leg["ticker"] for leg in sw.get("sold") or [] if leg.get("ticker")}
+tickers = sorted(tickers)
 for t in tickers:
     try:
         j = get(t)
@@ -110,3 +115,16 @@ h = re.sub(r'(<script id="wheel-data" type="application/json">).*?(</script>)',
 import shutil; shutil.copyfile(D / "index-wt.html", D / "index.html")
 print(json.dumps({t: v for t, v in mk.items()}, indent=1))
 for p in data["positions"]: print(p["id"], p.get("bid"), p.get("ask"), p.get("mark"))
+# Live marks for merger-swap window (P/L is computed in the dashboard from market spots)
+for sw in data.get("merger_swaps") or []:
+    b = sw.get("bought") or {}
+    tk = b.get("ticker") or "TSLA"
+    tsp, ssp = (mk.get(tk) or {}).get("spot"), (mk.get("SPCX") or {}).get("spot")
+    n, cb, extra = b.get("shares"), sw.get("combined_basis"), sw.get("extra_cash") or 0
+    sold_sh = sum(leg.get("shares") or 0 for leg in sw.get("sold") or [])
+    ur = (tsp * n - cb) if tsp and n and cb is not None else None
+    vs = (n * tsp - extra - sold_sh * ssp) if tsp and ssp and n else None
+    ratio = (tsp / ssp) if tsp and ssp else None
+    print(sw.get("id"), tk, "spot", tsp, "SPCX", ssp, "unreal", ur, "vs_hold", vs, "ratio", None if ratio is None else round(ratio, 3))
+# Assigned share count (redeploy candidate is independent of this; alerts use remaining lots)
+print("assigned_shares", sum(a.get("shares") or 0 for a in data.get("assigned") or []))
