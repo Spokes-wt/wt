@@ -295,7 +295,7 @@
   }
  },
  "refreshed_utc": "2026-12-01 21:00:00Z",
- "refreshed_run": "2026-12-01T21:22:52.080738+00:00",
+ "refreshed_run": "2026-12-01T21:33:08.215919+00:00",
  "redeploy": {
   "as_of": "2026-12-01 21:00:00",
   "candidate": {
@@ -403,7 +403,8 @@
    "combined_basis": 120342.5,
    "basis_per_share": 437.61,
    "entry_ratio": 3.083,
-   "tax_note": "Tax: realized loss \u2212$3,550 on sale. Likely WASH SALE: 600 SPCX acquired Nov 25 (within 30 days before) and any Dec 18 140P assignment (within 30 days after) are replacement shares, so the loss is likely disallowed and added to the replacement lots' basis. Confirm with CPA.",
+   "tax_note": "Wash sale \u2014 LIKELY APPLIES: 600 SPCX acquired Nov 25 (Nov 27 $150P early assignment) were bought within 30 days before the Dec 1 loss sale. The \u2212$3,550 loss is likely disallowed (all or part) and added to the basis of those replacement lots. Confirm lot matching with CPA.",
+   "tax_warn": "WARN \u2014 Dec 18 $140P: if assigned on or before Dec 31, 2026 (30 days after sale), or if any SPCX is bought in that window, that would also be a wash-sale replacement. Moot if the puts expire worthless or are closed.",
    "collateral_note": "TSLA shares can secure puts only via margin or portfolio margin. In a cash account, CSPs need cash. Free cash is UNKNOWN."
   }
  ],
