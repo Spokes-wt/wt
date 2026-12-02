@@ -1,25 +1,5 @@
 {
- "positions": [
-  {
-   "id": "SPCX-140P-1218",
-   "ticker": "SPCX",
-   "type": "CSP",
-   "strike": 140,
-   "exp": "2026-12-18",
-   "credit": 9.59,
-   "qty": 2,
-   "opened": "2026-11-13",
-   "opened_time": "15:50 ET",
-   "open_under": 140.21,
-   "open_under_note": "Yahoo 1m bar close 15:50 ET 11/13 (fill ~3:50 PM per Dave)",
-   "bid": 6.05,
-   "ask": 6.15,
-   "last": 6.0,
-   "mark": 6.1,
-   "iv": 53.0,
-   "delta": -0.473
-  }
- ],
+ "positions": [],
  "closed": [
   {
    "id": "TSLA-385P-1030",
@@ -185,6 +165,31 @@
    "realized": 0.0,
    "outcome": "assigned",
    "outcome_note": "assigned early (reported Nov 25 AM, before expiry) \u00b7 premium rolled into share basis, not income"
+  },
+  {
+   "id": "SPCX-140P-1218",
+   "ticker": "SPCX",
+   "type": "CSP",
+   "strike": 140,
+   "exp": "2026-12-18",
+   "credit": 9.59,
+   "qty": 2,
+   "opened": "2026-11-13",
+   "opened_time": "15:50 ET",
+   "open_under": 140.21,
+   "open_under_note": "Yahoo 1m bar close 15:50 ET 11/13 (fill ~3:50 PM per Dave)",
+   "bid": 6.05,
+   "ask": 6.15,
+   "last": 6.0,
+   "mark": 6.1,
+   "iv": 53.0,
+   "delta": -0.473,
+   "closed": "2026-12-02",
+   "closed_time": "15:40 ET",
+   "close_debit": 6.1,
+   "close_under": 140,
+   "close_under_note": "spot about $140 at 3:40 PM ET fill, per Dave",
+   "realized": 698.0
   }
  ],
  "monthly_source": "workbook not found",
@@ -260,52 +265,46 @@
    "date": "2026-12-08",
    "tag": "Lockup ends",
    "tk": "SPCX"
-  },
-  {
-   "date": "2026-12-18",
-   "tag": "140P expiry",
-   "tk": "SPCX",
-   "exp": true
   }
  ],
  "market": {
   "SPCX": {
-   "spot": 139.76,
+   "spot": 139.96,
    "prev": 137.5,
-   "iv30": 48.896,
+   "iv30": 48.8,
    "atm": {
     "iv": 48.3,
     "strike": 140.0,
     "exp": "2027-01-08"
    },
    "iv_rank": null,
-   "ts": "2026-12-02 20:31:31"
+   "ts": "2026-12-02 20:44:34"
   },
   "TSLA": {
    "spot": 426.98,
    "prev": 424.46,
-   "iv30": 43.198,
+   "iv30": 43.048,
    "atm": {
-    "iv": 42.8,
+    "iv": 43.0,
     "strike": 425.0,
     "exp": "2027-01-08"
    },
    "iv_rank": null,
-   "ts": "2026-12-02 20:31:24"
+   "ts": "2026-12-02 20:44:33"
   }
  },
- "refreshed_utc": "2026-12-02 20:31:31Z",
- "refreshed_run": "2026-12-02T20:31:33.768273+00:00",
+ "refreshed_utc": "2026-12-02 20:44:34Z",
+ "refreshed_run": "2026-12-02T20:44:36.079441+00:00",
  "redeploy": {
-  "as_of": "2026-12-02 20:31:31",
+  "as_of": "2026-12-02 20:44:34",
   "candidate": {
    "strike": 145.0,
    "exp": "2027-01-15",
    "dte": 44,
-   "bid": 11.55,
-   "delta": -0.543,
-   "iv": 47.4,
-   "ann": 66.1
+   "bid": 11.65,
+   "delta": -0.544,
+   "iv": 47.7,
+   "ann": 66.6
   },
   "note": "bid-based; 30-45 DTE; 0.40-0.55\u0394"
  },
@@ -404,7 +403,7 @@
    "basis_per_share": 437.61,
    "entry_ratio": 3.083,
    "tax_note": "Wash sale \u2014 LIKELY APPLIES: 600 SPCX acquired Nov 25 (Nov 27 $150P early assignment) were bought within 30 days before the Dec 1 loss sale. The \u2212$3,550 loss is likely disallowed (all or part) and added to the basis of those replacement lots. Confirm lot matching with CPA.",
-   "tax_warn": "WARN \u2014 Dec 18 $140P: if assigned on or before Dec 31, 2026 (30 days after sale), or if any SPCX is bought in that window, that would also be a wash-sale replacement. Moot if the puts expire worthless or are closed.",
+   "tax_warn": "The Dec 18 $140P wash-sale warning is now moot: those puts were bought to close on Dec 2, not assigned. A wash-sale replacement would still apply if any SPCX is bought on or before Dec 31, 2026 (30 days after the Dec 1 sale).",
    "collateral_note": "TSLA shares can secure puts only via margin or portfolio margin. In a cash account, CSPs need cash. Free cash is UNKNOWN."
   }
  ],
@@ -414,6 +413,12 @@
    "tag": "Merger swap",
    "tk": "SPCX",
    "note": "Sold 800 SPCX @ $137.75 (3:57 PM ET): 600 from the Nov 6 $150P lot (net basis $140.25, \u2212$1,500) and 200 from the Nov 20 $160P lot (net basis $148.00, \u2212$2,050). Bought 275 TSLA @ $424.70 (3:58 PM ET), cost $116,792.50. Extra cash used $6,592.50. Combined basis $120,342.50 ($437.61/sh). Realized SPCX P/L \u2212$3,550 is held out of wheel-income totals (see tax note)."
+  },
+  {
+   "date": "2026-12-02",
+   "tag": "Closed 140P",
+   "tk": "SPCX",
+   "note": "Bought to close 2\u00d7 Dec 18 $140P @ $6.10 (3:40 PM ET, SPCX about $140) against the $9.59 credit. Realized +$698 ((9.59 \u2212 6.10) \u00d7 2 \u00d7 100). $28,000 collateral released. Counts as December wheel income."
   }
  ]
 }
