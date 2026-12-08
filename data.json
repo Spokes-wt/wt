@@ -357,7 +357,7 @@
  "merger_swaps": [
   {
    "id": "SWAP-2026-12-01",
-   "status": "open",
+   "status": "closed",
    "opened": "2026-12-01",
    "note": "Merger repositioning \u00b7 interruption of the wheel, still counts toward income goals until sold or converted",
    "sold": [
@@ -404,7 +404,18 @@
    "entry_ratio": 3.083,
    "tax_note": "Wash sale \u2014 LIKELY APPLIES: 600 SPCX acquired Nov 25 (Nov 27 $150P early assignment) were bought within 30 days before the Dec 1 loss sale. The \u2212$3,550 loss is likely disallowed (all or part) and added to the basis of those replacement lots. Confirm lot matching with CPA.",
    "tax_warn": "The Dec 18 $140P wash-sale warning is now moot: those puts were bought to close on Dec 2, not assigned. A wash-sale replacement would still apply if any SPCX is bought on or before Dec 31, 2026 (30 days after the Dec 1 sale).",
-   "collateral_note": "TSLA shares can secure puts only via margin or portfolio margin. In a cash account, CSPs need cash. Free cash is UNKNOWN."
+   "collateral_note": "TSLA shares can secure puts only via margin or portfolio margin. In a cash account, CSPs need cash. Free cash is UNKNOWN.",
+   "closed": "2026-12-08",
+   "sold_tsla": {
+    "ticker": "TSLA",
+    "shares": 275,
+    "price": 357.8,
+    "time": "~14:10 ET",
+    "proceeds": 98395.0,
+    "realized": -18397.5
+   },
+   "round_trip_pl": -21947.5,
+   "close_note": "Sold 275 TSLA @ $357.80 on Dec 8 after merger talks ended (Dec 7 8-K). TSLA realized -$18,397.50; full swap round trip vs combined basis $120,342.50 = -$21,947.50. Wash sale: avoid buying TSLA through Jan 7, 2027. Any SPCX bought on or before Dec 31 still triggers the Dec 1 SPCX wash-sale note."
   }
  ],
  "history": [
@@ -419,6 +430,12 @@
    "tag": "Closed 140P",
    "tk": "SPCX",
    "note": "Bought to close 2\u00d7 Dec 18 $140P @ $6.10 (3:40 PM ET, SPCX about $140) against the $9.59 credit. Realized +$698 ((9.59 \u2212 6.10) \u00d7 2 \u00d7 100). $28,000 collateral released. Counts as December wheel income."
+  },
+  {
+   "date": "2026-12-08",
+   "tag": "Swap closed",
+   "tk": "TSLA",
+   "note": "Sold 275 TSLA @ $357.80 (about 2:10 PM ET). Proceeds $98,395. Realized -$18,397.50 vs $424.70 cost. Swap round trip -$21,947.50 vs combined basis. Held out of wheel-income totals."
   }
  ]
 }
