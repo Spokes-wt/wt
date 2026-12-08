@@ -352,6 +352,17 @@
    "basis": 137.5,
    "src": "3\u00d7 27 Nov 150P (sold 10/22 @ 12.50)",
    "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)"
+  },
+  {
+   "id": "SPCX-BUY-135-1208",
+   "ticker": "SPCX",
+   "shares": 900,
+   "assigned": "2026-12-08",
+   "strike": 135.0,
+   "credit": 0.0,
+   "basis": 135.0,
+   "src": "Bought 900 @ $135.00 (3:59 PM ET, swap-back after TSLA sale)",
+   "note": "Purchased, not assigned. Bought within 30 days of the Dec 1 SPCX loss sale, so any part of that loss not already matched to the Nov 25 lots may be deferred into this lot's basis. Confirm with CPA."
   }
  ],
  "merger_swaps": [
@@ -436,6 +447,12 @@
    "tag": "Swap closed",
    "tk": "TSLA",
    "note": "Sold 275 TSLA @ $357.80 (about 2:10 PM ET). Proceeds $98,395. Realized -$18,397.50 vs $424.70 cost. Swap round trip -$21,947.50 vs combined basis. Held out of wheel-income totals."
+  },
+  {
+   "date": "2026-12-08",
+   "tag": "Bought SPCX",
+   "tk": "SPCX",
+   "note": "Bought 900 SPCX @ $135.00 (3:59 PM ET), cost $121,500. Funded by $98,395 TSLA proceeds plus $23,105 cash. SPCX now 1,700 shares (800 assigned + 900 bought). Wash-sale note: SPCX bought within 30 days of the Dec 1 loss sale."
   }
  ]
 }
