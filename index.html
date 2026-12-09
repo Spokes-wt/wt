@@ -292,10 +292,10 @@ function render(){
  /* ===== QUICK LOOK ===== */
  const qt=t=>{const m=mk[t]||{},a=m.atm,iv=a?a.iv:null,rk=m.rank??m.iv_rank,chg=nz(m.spot)&&nz(m.prev)?(m.spot/m.prev-1)*100:null;
   const ref=t!=='SPCX'&&!P.some(x=>x.ticker===t)&&!(D.assigned||[]).some(x=>x.ticker===t);
-  return `<div class="qt" style="border-color:${C[t]}"><span class="lbl" style="color:${CT[t]}">${t}${ref?' · reference — not held':''}</span>
+  return `<div class="qt" style="border-color:${C[t]}"><span class="lbl" style="color:${CT[t]}">${t}</span>
    <span class="px n">${nz(m.spot)?'$'+f2(m.spot):U}</span><span class="n" style="font-size:17px;font-weight:800"><b class="${cls(chg)}">${pct(chg,1)}</b> <span class="m" style="font-weight:600">today</span></span>
    <span class="lbl" style="margin-top:4px">ATM IV</span><span class="iv2 n ${nz(iv)&&iv<50?'a':''}">${nz(iv)?iv.toFixed(1)+'%':U}</span>
-   <div class="chips">${ref?'<span class="chip c-m">reference — not held</span>':''}${!ref&&nz(iv)&&iv<50?'<span class="chip c-a">PREF IV MISSED</span>':''}<span class="chip c-m">IV rank ${nz(rk)?rk:'—'}</span></div></div>`};
+   <div class="chips">${!ref&&nz(iv)&&iv<50?'<span class="chip c-a">PREF IV MISSED</span>':''}<span class="chip c-m">IV rank ${nz(rk)?rk:'—'}</span></div></div>`};
  const ivS=(mk.SPCX||{}).atm,ivSv=ivS?ivS.iv:null;
  const quick=acc('quick','Quick look',`SPCX ${nz(sp)?'$'+f2(sp):'UNKNOWN'} <b class="${cls(spChg)}">${pct(spChg,1)}</b> · IV ${nz(ivSv)?ivSv.toFixed(1)+'%':'UNKNOWN'}`,`<div class="ql">${qt('SPCX')}${qt('TSLA')}</div>`);
  /* ===== UPCOMING ===== */
