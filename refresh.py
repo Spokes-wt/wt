@@ -41,6 +41,7 @@ def cboe_fresh(ts):
         return False
 
 data = json.loads((D / "data.json").read_text())
+# NOTE: data is loaded whole and written back whole, so unknown top-level keys (e.g. progress_baseline, history, merger_swaps) are preserved. Only market/redeploy/positions marks/refreshed_* are modified.
 today = datetime.date.today()
 mk = data.setdefault("market", {})
 # Always refresh TSLA + SPCX market header (assigned lots, merger-swap window, and TSLA even with no open put)

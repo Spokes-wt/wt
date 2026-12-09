@@ -265,46 +265,72 @@
    "date": "2026-12-08",
    "tag": "Lockup ends",
    "tk": "SPCX"
+  },
+  {
+   "date": "2026-12-09",
+   "tag": "FOMC 2:00 PM ET",
+   "tk": "SPCX",
+   "note": "reported"
+  },
+  {
+   "date": "2026-12-10",
+   "tag": "Cybercab Miami rides",
+   "tk": "TSLA"
+  },
+  {
+   "date": "2026-12-11",
+   "tag": "Weekly expiry",
+   "tk": "SPCX"
+  },
+  {
+   "date": "2026-12-15",
+   "tag": "EU FSD vote",
+   "tk": "TSLA"
+  },
+  {
+   "date": "2026-12-18",
+   "tag": "Monthly expiry",
+   "tk": "SPCX"
   }
  ],
  "market": {
   "SPCX": {
-   "spot": 137.33,
+   "spot": 138.63,
    "prev": 135.12,
-   "iv30": 54.946,
+   "iv30": 55.136,
    "atm": {
-    "iv": 55.2,
-    "strike": 135.0,
+    "iv": 55.6,
+    "strike": 140.0,
     "exp": "2027-01-08"
    },
    "iv_rank": null,
-   "ts": "2026-12-09 19:28:15"
+   "ts": "2026-12-09 20:09:01"
   },
   "TSLA": {
-   "spot": 352.08,
+   "spot": 353.48,
    "prev": 364.7,
-   "iv30": 48.975,
+   "iv30": 49.032,
    "atm": {
-    "iv": 50.0,
-    "strike": 350.0,
+    "iv": 49.3,
+    "strike": 355.0,
     "exp": "2027-01-08"
    },
    "iv_rank": null,
-   "ts": "2026-12-09 19:28:16"
+   "ts": "2026-12-09 20:08:54"
   }
  },
- "refreshed_utc": "2026-12-09 19:28:16Z",
- "refreshed_run": "2026-12-09T19:28:18.149284+00:00",
+ "refreshed_utc": "2026-12-09 20:09:01Z",
+ "refreshed_run": "2026-12-09T20:09:04.842724+00:00",
  "redeploy": {
-  "as_of": "2026-12-09 19:28:15",
+  "as_of": "2026-12-09 20:09:01",
   "candidate": {
    "strike": 140.0,
-   "exp": "2027-01-15",
-   "dte": 37,
-   "bid": 11.8,
-   "delta": -0.541,
-   "iv": 54.1,
-   "ann": 83.1
+   "exp": "2027-01-08",
+   "dte": 30,
+   "bid": 9.2,
+   "delta": -0.491,
+   "iv": 55.6,
+   "ann": 80.0
   },
   "note": "bid-based; 30-45 DTE; 0.40-0.55\u0394"
  },
@@ -454,5 +480,10 @@
    "tk": "SPCX",
    "note": "Bought 900 SPCX @ $135.00 (3:59 PM ET), cost $121,500. Funded by $98,395 TSLA proceeds plus $23,105 cash. SPCX now 1,700 shares (800 assigned + 900 bought). Wash-sale note: SPCX bought within 30 days of the Dec 1 loss sale."
   }
- ]
+ ],
+ "progress_baseline": {
+  "date": "2026-12-08",
+  "spcx_close": 135.13,
+  "shares": 1700
+ }
 }
