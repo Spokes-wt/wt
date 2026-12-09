@@ -295,42 +295,42 @@
  ],
  "market": {
   "SPCX": {
-   "spot": 137.21,
+   "spot": 137.98,
    "prev": 135.12,
-   "iv30": 54.955,
+   "iv30": 55.408,
    "atm": {
-    "iv": 55.4,
-    "strike": 135.0,
+    "iv": 53.7,
+    "strike": 140.0,
     "exp": "2027-01-08"
    },
    "iv_rank": null,
-   "ts": "2026-12-09 20:27:02"
+   "ts": "2026-12-09 21:00:00"
   },
   "TSLA": {
-   "spot": 349.14,
+   "spot": 349.02,
    "prev": 364.7,
-   "iv30": 48.963,
+   "iv30": 48.985,
    "atm": {
-    "iv": 49.1,
+    "iv": 49.3,
     "strike": 350.0,
     "exp": "2027-01-08"
    },
    "iv_rank": null,
-   "ts": "2026-12-09 20:27:03"
+   "ts": "2026-12-09 21:00:00"
   }
  },
- "refreshed_utc": "2026-12-09 20:27:03Z",
- "refreshed_run": "2026-12-09T20:27:04.032606+00:00",
+ "refreshed_utc": "2026-12-09 21:00:00Z",
+ "refreshed_run": "2026-12-09T21:07:03.810321+00:00",
  "redeploy": {
-  "as_of": "2026-12-09 20:27:02",
+  "as_of": "2026-12-09 21:00:00",
   "candidate": {
    "strike": 140.0,
    "exp": "2027-01-08",
    "dte": 30,
-   "bid": 9.05,
-   "delta": -0.492,
-   "iv": 54.7,
-   "ann": 78.6
+   "bid": 9.25,
+   "delta": -0.51,
+   "iv": 53.7,
+   "ann": 80.4
   },
   "note": "bid-based; 30-45 DTE; 0.40-0.55\u0394"
  },
@@ -344,7 +344,8 @@
    "credit": 11.15,
    "basis": 141.35,
    "src": "2\u00d7 6 Nov 152.5P (sold 9/29 @ 11.15)",
-   "note": "assigned (reported Nov 6)"
+   "note": "assigned (reported Nov 6)",
+   "lot_type": "wheel"
   },
   {
    "id": "SPCX-ASG-150-1127",
@@ -355,7 +356,8 @@
    "credit": 9.27,
    "basis": 140.73,
    "src": "1\u00d7 27 Nov 150P (sold 10/22 @ 9.27)",
-   "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)"
+   "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)",
+   "lot_type": "wheel"
   },
   {
    "id": "SPCX-ASG-150-1127b",
@@ -366,7 +368,8 @@
    "credit": 10.55,
    "basis": 139.45,
    "src": "2\u00d7 27 Nov 150P (sold 10/22 @ 10.55)",
-   "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)"
+   "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)",
+   "lot_type": "wheel"
   },
   {
    "id": "SPCX-ASG-150-1127c",
@@ -377,7 +380,8 @@
    "credit": 12.5,
    "basis": 137.5,
    "src": "3\u00d7 27 Nov 150P (sold 10/22 @ 12.50)",
-   "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)"
+   "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)",
+   "lot_type": "wheel"
   },
   {
    "id": "SPCX-BUY-135-1208",
@@ -388,7 +392,8 @@
    "credit": 0.0,
    "basis": 135.0,
    "src": "Bought 900 @ $135.00 (3:59 PM ET, swap-back after TSLA sale)",
-   "note": "Purchased, not assigned. Bought within 30 days of the Dec 1 SPCX loss sale, so any part of that loss not already matched to the Nov 25 lots may be deferred into this lot's basis. Confirm with CPA."
+   "note": "Purchased, not assigned. Bought within 30 days of the Dec 1 SPCX loss sale, so any part of that loss not already matched to the Nov 25 lots may be deferred into this lot's basis. Confirm with CPA.",
+   "lot_type": "swap_back"
   }
  ],
  "merger_swaps": [
