@@ -297,9 +297,9 @@
   "SPCX": {
    "spot": 137.98,
    "prev": 135.12,
-   "iv30": 55.125,
+   "iv30": 55.099,
    "atm": {
-    "iv": 55.4,
+    "iv": 55.8,
     "strike": 140.0,
     "exp": "2027-01-08"
    },
@@ -309,9 +309,9 @@
   "TSLA": {
    "spot": 349.02,
    "prev": 364.7,
-   "iv30": 49.249,
+   "iv30": 49.253,
    "atm": {
-    "iv": 49.5,
+    "iv": 49.3,
     "strike": 350.0,
     "exp": "2027-01-08"
    },
@@ -320,7 +320,7 @@
   }
  },
  "refreshed_utc": "2026-12-09 21:00:00Z",
- "refreshed_run": "2026-12-09T21:14:41.561957+00:00",
+ "refreshed_run": "2026-12-09T21:56:32.376185+00:00",
  "redeploy": {
   "as_of": "2026-12-09 21:00:00",
   "candidate": {
@@ -328,8 +328,8 @@
    "exp": "2027-01-08",
    "dte": 30,
    "bid": 9.25,
-   "delta": -0.501,
-   "iv": 55.4,
+   "delta": -0.498,
+   "iv": 55.8,
    "ann": 80.4
   },
   "note": "bid-based; 30-45 DTE; 0.40-0.55\u0394"
@@ -465,25 +465,29 @@
    "date": "2026-12-01",
    "tag": "Merger swap",
    "tk": "SPCX",
-   "note": "Sold 800 SPCX @ $137.75 (3:57 PM ET): 600 from the Nov 6 $150P lot (net basis $140.25, \u2212$1,500) and 200 from the Nov 20 $160P lot (net basis $148.00, \u2212$2,050). Bought 275 TSLA @ $424.70 (3:58 PM ET), cost $116,792.50. Extra cash used $6,592.50. Combined basis $120,342.50 ($437.61/sh). Realized SPCX P/L \u2212$3,550 is held out of wheel-income totals (see tax note)."
+   "note": "Sold 800 SPCX @ $137.75 (3:57 PM ET): 600 from the Nov 6 $150P lot (net basis $140.25, \u2212$1,500) and 200 from the Nov 20 $160P lot (net basis $148.00, \u2212$2,050). Bought 275 TSLA @ $424.70 (3:58 PM ET), cost $116,792.50. Extra cash used $6,592.50. Combined basis $120,342.50 ($437.61/sh). Realized SPCX P/L \u2212$3,550 is held out of wheel-income totals (see tax note).",
+   "type": "merger"
   },
   {
    "date": "2026-12-02",
    "tag": "Closed 140P",
    "tk": "SPCX",
-   "note": "Bought to close 2\u00d7 Dec 18 $140P @ $6.10 (3:40 PM ET, SPCX about $140) against the $9.59 credit. Realized +$698 ((9.59 \u2212 6.10) \u00d7 2 \u00d7 100). $28,000 collateral released. Counts as December wheel income."
+   "note": "Bought to close 2\u00d7 Dec 18 $140P @ $6.10 (3:40 PM ET, SPCX about $140) against the $9.59 credit. Realized +$698 ((9.59 \u2212 6.10) \u00d7 2 \u00d7 100). $28,000 collateral released. Counts as December wheel income.",
+   "type": "closed"
   },
   {
    "date": "2026-12-08",
    "tag": "Swap closed",
    "tk": "TSLA",
-   "note": "Sold 275 TSLA @ $357.80 (about 2:10 PM ET). Proceeds $98,395. Realized -$18,397.50 vs $424.70 cost. Swap round trip -$21,947.50 vs combined basis. Held out of wheel-income totals."
+   "note": "Sold 275 TSLA @ $357.80 (about 2:10 PM ET). Proceeds $98,395. Realized -$18,397.50 vs $424.70 cost. Swap round trip -$21,947.50 vs combined basis. Held out of wheel-income totals.",
+   "type": "merger"
   },
   {
    "date": "2026-12-08",
    "tag": "Bought SPCX",
    "tk": "SPCX",
-   "note": "Bought 900 SPCX @ $135.00 (3:59 PM ET), cost $121,500. Funded by $98,395 TSLA proceeds plus $23,105 cash. SPCX now 1,700 shares (800 assigned + 900 bought). Wash-sale note: SPCX bought within 30 days of the Dec 1 loss sale."
+   "note": "Bought 900 SPCX @ $135.00 (3:59 PM ET), cost $121,500. Funded by $98,395 TSLA proceeds plus $23,105 cash. SPCX now 1,700 shares (800 assigned + 900 bought). Wash-sale note: SPCX bought within 30 days of the Dec 1 loss sale.",
+   "type": "merger"
   }
  ],
  "progress_baseline": {

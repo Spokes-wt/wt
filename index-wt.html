@@ -54,35 +54,69 @@ body{display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inse
 .sr.tot{border-top:2px solid #3a4054}.sr.tot b{font-size:26px}
 .card.prog{gap:4px}.card.prog .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .unk{color:var(--a)!important;font-size:16px!important;letter-spacing:.5px}
+.top-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ttl{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.sumstrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;border-left:5px solid var(--line)}
+.st .v{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.1;white-space:nowrap}
+.st .s{font-size:14px;color:var(--mut);font-weight:600;line-height:1.25}
+details>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+details.acc{background:var(--card);border-radius:16px;overflow:hidden}
+details.acc>summary{display:flex;align-items:center;gap:10px;min-height:68px;padding:12px 14px}
+details.acc>summary:active{background:#1a1d28}
+.ht{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.tt{font-size:20px;font-weight:800;letter-spacing:.2px}
+.hl2{font-size:16px;color:var(--mut);font-weight:600;line-height:1.3}
+.hl2 b{font-weight:800}
+.chev{font-size:30px;color:var(--mut);transition:transform .15s;flex:none;line-height:1;width:22px;text-align:center}
+details[open]>summary>.chev{transform:rotate(90deg)}
+.bd{padding:2px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.bd .card,.bd .mo,.bd .e,.bd .st{background:#1b1e2a}
+details.subacc{background:#1b1e2a;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+details.subacc>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px;min-height:64px}
+details.subacc>summary:active{background:#222636}
+.tt2{font-size:18px;font-weight:800}
+.sv{font-size:26px;font-weight:800;white-space:nowrap;letter-spacing:-.5px}
+details.subacc .bd{background:transparent}
+.fl{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{appearance:none;-webkit-appearance:none;border:1px solid transparent;font-family:inherit;font-size:14px;font-weight:800;padding:0 12px;min-height:40px;border-radius:99px;cursor:pointer;touch-action:manipulation}
+.fchip.on{border-color:#fff}
+.fchip.off{opacity:.45}
+.c-p{background:rgba(183,140,255,.16);color:#b78cff}.c-k{background:rgba(255,122,184,.16);color:#ff7ab8}
+.mg{display:flex;flex-direction:column;gap:6px}
+.mgh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 2px 0}
+.mgh b{font-size:19px}
+.tx2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-radius:10px;padding:10px 12px;border-left:5px solid;background:#1b1e2a}
+.txl{flex:1;display:flex;flex-direction:column;gap:4px}
+.txh{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.txt{font-size:16.5px;font-weight:700;line-height:1.3}
+.nt{text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:14.5px!important;line-height:1.35;color:var(--mut)}
+.tx2>b{font-size:18px;white-space:nowrap}
+.rowl{display:flex;flex-direction:column;gap:2px}
+.big2{font-size:22px;font-weight:800}
+.ql{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qt{background:#1b1e2a;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;border-left:5px solid}
+.qt .px{font-size:32px;font-weight:800;line-height:1.05;white-space:nowrap}
+.qt .iv2{font-size:24px;font-weight:800}
+.bd .sr .lbl{font-size:14px}
+.note{font-size:16px;line-height:1.4}
+.empty{font-size:18px;color:var(--mut);font-weight:700;padding:6px 2px}
 </style></head><body>
-<div class="hdr">
- <div><div class="lbl">Open P&amp;L</div><div id="tpl" class="big n">—</div><div class="lbl n" style="margin-top:3px">Reserved total <b id="res" style="color:var(--tx);font-size:1.2em">—</b></div></div>
- <div><div class="lbl" id="mlbl">This month</div><div id="mtd" class="big n">—</div><div class="lbl n" style="margin-top:3px">Goal $4,000 · <b id="mgp" style="color:var(--tx)">—</b></div></div>
- <div id="urwrap"><div class="lbl">Unrealized · SPCX shares</div><div id="urpl" class="big n">—</div><div class="lbl n" style="margin-top:3px;white-space:normal" id="ursub">—</div></div>
- <div class="stat"><div class="lbl"><span class="tag">DELAYED</span> <span id="ts" class="n">—</span></div><button type="button" id="rbtn" class="rbtn" aria-label="Refresh">↻ Refresh</button><span id="chk" class="chk n"></span></div>
-</div>
-<a class="hl" href="history.html">History &amp; notes <span>→</span></a>
-<div id="prog" class="cards"></div>
-<div id="asgwrap"><div class="sec"><span class="lbl">Shares · unrealized</span><span class="lbl" style="font-size:12px">analysis only</span></div><div class="cards" id="asg" style="margin-top:3px"></div></div>
-<div><div class="sec"><span class="lbl">Open positions</span></div><div class="cards" id="cards" style="margin-top:3px"></div></div>
-<div id="rdwrap"></div>
-<div class="row" id="ivrow"></div>
-<div><div class="sec"><span class="lbl">Realized · ROI on reserved</span></div><div class="strip" id="months" style="margin-top:3px"></div></div>
-<div><div class="sec"><span class="lbl">Next 45 days</span><span class="lbl" style="font-size:12px">est/NET = tentative · calc = derived</span></div><div class="ev" id="events" style="margin-top:3px"></div></div>
+<div class="top-h"><div><div class="ttl">Wheel Desk</div><div class="stat" style="margin-top:4px"><div class="lbl"><span class="tag">DELAYED</span> <span id="ts" class="n">—</span></div><span id="chk" class="chk n"></span></div></div><button type="button" id="rbtn" class="rbtn" aria-label="Refresh">↻ Refresh</button></div>
+<div id="app" style="display:flex;flex-direction:column;gap:12px"></div>
 <div class="ft">Status board, not advice. Trader decides.</div>
-<script id="wheel-data" type="application/json">{"positions": [], "closed": [{"id": "TSLA-385P-1030", "ticker": "TSLA", "type": "CSP", "strike": 385, "exp": "2026-10-30", "credit": 23.55, "qty": 1, "opened": "2026-09-25", "open_under": 372.11, "open_under_note": "close 9/25 (Yahoo)", "bid": 15.75, "ask": 15.95, "last": 15.56, "mark": 15.85, "iv": 40.2, "delta": -0.7055, "closed": "2026-10-23", "closed_time": "13:34:50 ET", "close_debit": 16.85, "realized": 670.0}, {"id": "SPCX-1525P-1106", "ticker": "SPCX", "type": "CSP", "strike": 152.5, "exp": "2026-11-06", "credit": 11.15, "qty": 2, "opened": "2026-09-29", "open_under": 149.24, "open_under_note": "close 9/29 (Yahoo)", "bid": 28.25, "ask": 30.0, "last": 29.21, "mark": 29.125, "iv": 232.0, "delta": -0.9964, "closed": "2026-11-06", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned (reported Nov 6) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-150P-1106", "ticker": "SPCX", "type": "CSP", "strike": 150, "exp": "2026-11-06", "credit": 9.75, "qty": 6, "opened": "2026-10-20", "opened_time": "15:55 ET", "open_under": 146.98, "open_under_note": "Yahoo 1m bar close 15:55 ET 10/20", "bid": 25.8, "ask": 27.6, "last": 26.13, "mark": 26.7, "iv": 227.9, "delta": -0.9952, "closed": "2026-11-06", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned (reported Nov 6) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-160P-1120", "ticker": "SPCX", "type": "CSP", "strike": 160, "exp": "2026-11-20", "credit": 12.0, "qty": 2, "opened": "2026-10-13", "opened_time": "15:05 ET", "open_under": 156.65, "open_under_note": "Yahoo 1m bar open 15:05 ET 10/13", "bid": 20.8, "ask": 22.65, "last": 22.65, "mark": 21.725, "iv": null, "delta": -0.9941, "closed": "2026-11-20", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned early (reported Nov 20 AM, before expiry) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-150P-1127", "ticker": "SPCX", "type": "CSP", "strike": 150, "exp": "2026-11-27", "credit": 9.27, "qty": 1, "opened": "2026-10-22", "opened_time": "10:57 ET", "open_under": 149.55, "open_under_note": "Yahoo 1m bar close 10:57 ET 10/22", "bid": 33.15, "ask": 34.0, "last": 33.65, "mark": 33.575, "iv": 146.2, "delta": -0.9956, "closed": "2026-11-25", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned early (reported Nov 25 AM, before expiry) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-150P-1127b", "ticker": "SPCX", "type": "CSP", "strike": 150, "exp": "2026-11-27", "credit": 10.55, "qty": 2, "opened": "2026-10-22", "opened_time": "13:24 ET", "open_under": 147.64, "open_under_note": "Yahoo 1m bar close 13:24 ET 10/22", "bid": 33.15, "ask": 34.0, "last": 33.65, "mark": 33.575, "iv": 146.2, "delta": -0.9956, "closed": "2026-11-25", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned early (reported Nov 25 AM, before expiry) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-150P-1127c", "ticker": "SPCX", "type": "CSP", "strike": 150, "exp": "2026-11-27", "credit": 12.5, "qty": 3, "opened": "2026-10-22", "opened_time": "15:53 ET", "open_under": 144.07, "open_under_note": "Yahoo 1m bar close 15:53 ET 10/22", "bid": 33.15, "ask": 34.0, "last": 33.65, "mark": 33.575, "iv": 146.2, "delta": -0.9956, "closed": "2026-11-25", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned early (reported Nov 25 AM, before expiry) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-140P-1218", "ticker": "SPCX", "type": "CSP", "strike": 140, "exp": "2026-12-18", "credit": 9.59, "qty": 2, "opened": "2026-11-13", "opened_time": "15:50 ET", "open_under": 140.21, "open_under_note": "Yahoo 1m bar close 15:50 ET 11/13 (fill ~3:50 PM per Dave)", "bid": 6.05, "ask": 6.15, "last": 6.0, "mark": 6.1, "iv": 53.0, "delta": -0.473, "closed": "2026-12-02", "closed_time": "15:40 ET", "close_debit": 6.1, "close_under": 140, "close_under_note": "spot about $140 at 3:40 PM ET fill, per Dave", "realized": 698.0}], "monthly_source": "workbook not found", "events": [{"date": "2026-10-20", "tag": "SPCX earnings", "short": "earnings", "tk": "SPCX", "note": "AMC", "catalyst": true, "time": "webcast 4:30 PM ET", "src": "https://ir.spacex.com/updates/releases-details/2026/SpaceX-to-Post-Third-Quarter-2026-Results-and-Host-Webcast-on-October-20-2026-2026-QssQGye3im/default.aspx"}, {"date": "2026-10-21", "tag": "TSLA earnings", "tk": "TSLA", "note": "AMC", "catalyst": true, "short": "earnings"}, {"date": "2026-10-22", "tag": "SPCX unlock 28%", "tk": "SPCX", "note": "calc", "catalyst": true, "src": "prospectus rule: 2nd full trading day after Q3 results (results 10/20 AMC)", "short": "unlock 28%"}, {"date": "2026-10-26", "tag": "SPCX unlock 7%", "tk": "SPCX", "catalyst": true, "src": "https://thefinancialsciences.com/spacex-lockup-calendar/", "short": "unlock 7%"}, {"date": "2026-10-30", "tag": "Cybercab NHTSA", "tk": "TSLA", "note": "reported", "src": "https://electronmotion.com/2026/10/08/tesla-cybercab/"}, {"date": "2026-11-06", "tag": "152.5P expiry", "tk": "SPCX", "exp": true}, {"date": "2026-11-13", "tag": "Starship F15", "tk": "SPCX", "note": "NET", "src": "https://x.com/SawyerMerritt/status/2118450644252029069"}, {"date": "2026-11-20", "tag": "160P expiry", "tk": "SPCX", "exp": true}, {"date": "2026-11-27", "tag": "150P expiry", "tk": "SPCX", "exp": true}, {"date": "2026-12-08", "tag": "Lockup ends", "tk": "SPCX"}, {"date": "2026-12-09", "tag": "FOMC 2:00 PM ET", "tk": "SPCX", "note": "reported"}, {"date": "2026-12-10", "tag": "Cybercab Miami rides", "tk": "TSLA"}, {"date": "2026-12-11", "tag": "Weekly expiry", "tk": "SPCX"}, {"date": "2026-12-15", "tag": "EU FSD vote", "tk": "TSLA"}, {"date": "2026-12-18", "tag": "Monthly expiry", "tk": "SPCX"}], "market": {"SPCX": {"spot": 137.98, "prev": 135.12, "iv30": 55.125, "atm": {"iv": 55.4, "strike": 140.0, "exp": "2027-01-08"}, "iv_rank": null, "ts": "2026-12-09 21:00:00"}, "TSLA": {"spot": 349.02, "prev": 364.7, "iv30": 49.249, "atm": {"iv": 49.5, "strike": 350.0, "exp": "2027-01-08"}, "iv_rank": null, "ts": "2026-12-09 21:00:00"}}, "refreshed_utc": "2026-12-09 21:00:00Z", "refreshed_run": "2026-12-09T21:14:41.561957+00:00", "redeploy": {"as_of": "2026-12-09 21:00:00", "candidate": {"strike": 140.0, "exp": "2027-01-08", "dte": 30, "bid": 9.25, "delta": -0.501, "iv": 55.4, "ann": 80.4}, "note": "bid-based; 30-45 DTE; 0.40-0.55\u0394"}, "assigned": [{"id": "SPCX-ASG-1525", "ticker": "SPCX", "shares": 200, "assigned": "2026-11-06", "strike": 152.5, "credit": 11.15, "basis": 141.35, "src": "2\u00d7 6 Nov 152.5P (sold 9/29 @ 11.15)", "note": "assigned (reported Nov 6)", "lot_type": "wheel"}, {"id": "SPCX-ASG-150-1127", "ticker": "SPCX", "shares": 100, "assigned": "2026-11-25", "strike": 150.0, "credit": 9.27, "basis": 140.73, "src": "1\u00d7 27 Nov 150P (sold 10/22 @ 9.27)", "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)", "lot_type": "wheel"}, {"id": "SPCX-ASG-150-1127b", "ticker": "SPCX", "shares": 200, "assigned": "2026-11-25", "strike": 150.0, "credit": 10.55, "basis": 139.45, "src": "2\u00d7 27 Nov 150P (sold 10/22 @ 10.55)", "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)", "lot_type": "wheel"}, {"id": "SPCX-ASG-150-1127c", "ticker": "SPCX", "shares": 300, "assigned": "2026-11-25", "strike": 150.0, "credit": 12.5, "basis": 137.5, "src": "3\u00d7 27 Nov 150P (sold 10/22 @ 12.50)", "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)", "lot_type": "wheel"}, {"id": "SPCX-BUY-135-1208", "ticker": "SPCX", "shares": 900, "assigned": "2026-12-08", "strike": 135.0, "credit": 0.0, "basis": 135.0, "src": "Bought 900 @ $135.00 (3:59 PM ET, swap-back after TSLA sale)", "note": "Purchased, not assigned. Bought within 30 days of the Dec 1 SPCX loss sale, so any part of that loss not already matched to the Nov 25 lots may be deferred into this lot's basis. Confirm with CPA.", "lot_type": "swap_back"}], "merger_swaps": [{"id": "SWAP-2026-12-01", "status": "closed", "opened": "2026-12-01", "note": "Merger repositioning \u00b7 interruption of the wheel, still counts toward income goals until sold or converted", "sold": [{"ticker": "SPCX", "shares": 600, "from_id": "SPCX-ASG-150", "assigned": "2026-11-06", "strike": 150.0, "credit": 9.75, "basis": 140.25, "price": 137.75, "time": "15:57 ET", "realized": -1500.0, "src": "6\u00d7 6 Nov 150P (sold 10/20 @ 9.75)"}, {"ticker": "SPCX", "shares": 200, "from_id": "SPCX-ASG-160", "assigned": "2026-11-20", "strike": 160.0, "credit": 12.0, "basis": 148.0, "price": 137.75, "time": "15:57 ET", "realized": -2050.0, "src": "2\u00d7 20 Nov 160P (sold 10/13 @ 12.00)"}], "bought": {"ticker": "TSLA", "shares": 275, "price": 424.7, "time": "15:58 ET", "cost": 116792.5}, "spcx_proceeds": 110200.0, "spcx_basis_sold": 113750.0, "realized_spcx": -3550.0, "extra_cash": 6592.5, "combined_basis": 120342.5, "basis_per_share": 437.61, "entry_ratio": 3.083, "tax_note": "Wash sale \u2014 LIKELY APPLIES: 600 SPCX acquired Nov 25 (Nov 27 $150P early assignment) were bought within 30 days before the Dec 1 loss sale. The \u2212$3,550 loss is likely disallowed (all or part) and added to the basis of those replacement lots. Confirm lot matching with CPA.", "tax_warn": "The Dec 18 $140P wash-sale warning is now moot: those puts were bought to close on Dec 2, not assigned. A wash-sale replacement would still apply if any SPCX is bought on or before Dec 31, 2026 (30 days after the Dec 1 sale).", "collateral_note": "TSLA shares can secure puts only via margin or portfolio margin. In a cash account, CSPs need cash. Free cash is UNKNOWN.", "closed": "2026-12-08", "sold_tsla": {"ticker": "TSLA", "shares": 275, "price": 357.8, "time": "~14:10 ET", "proceeds": 98395.0, "realized": -18397.5}, "round_trip_pl": -21947.5, "close_note": "Sold 275 TSLA @ $357.80 on Dec 8 after merger talks ended (Dec 7 8-K). TSLA realized -$18,397.50; full swap round trip vs combined basis $120,342.50 = -$21,947.50. Wash sale: avoid buying TSLA through Jan 7, 2027. Any SPCX bought on or before Dec 31 still triggers the Dec 1 SPCX wash-sale note."}], "history": [{"date": "2026-12-01", "tag": "Merger swap", "tk": "SPCX", "note": "Sold 800 SPCX @ $137.75 (3:57 PM ET): 600 from the Nov 6 $150P lot (net basis $140.25, \u2212$1,500) and 200 from the Nov 20 $160P lot (net basis $148.00, \u2212$2,050). Bought 275 TSLA @ $424.70 (3:58 PM ET), cost $116,792.50. Extra cash used $6,592.50. Combined basis $120,342.50 ($437.61/sh). Realized SPCX P/L \u2212$3,550 is held out of wheel-income totals (see tax note)."}, {"date": "2026-12-02", "tag": "Closed 140P", "tk": "SPCX", "note": "Bought to close 2\u00d7 Dec 18 $140P @ $6.10 (3:40 PM ET, SPCX about $140) against the $9.59 credit. Realized +$698 ((9.59 \u2212 6.10) \u00d7 2 \u00d7 100). $28,000 collateral released. Counts as December wheel income."}, {"date": "2026-12-08", "tag": "Swap closed", "tk": "TSLA", "note": "Sold 275 TSLA @ $357.80 (about 2:10 PM ET). Proceeds $98,395. Realized -$18,397.50 vs $424.70 cost. Swap round trip -$21,947.50 vs combined basis. Held out of wheel-income totals."}, {"date": "2026-12-08", "tag": "Bought SPCX", "tk": "SPCX", "note": "Bought 900 SPCX @ $135.00 (3:59 PM ET), cost $121,500. Funded by $98,395 TSLA proceeds plus $23,105 cash. SPCX now 1,700 shares (800 assigned + 900 bought). Wash-sale note: SPCX bought within 30 days of the Dec 1 loss sale."}], "progress_baseline": {"date": "2026-12-08", "spcx_close": 135.13, "shares": 1700}}</script>
+<script id="wheel-data" type="application/json">{"positions": [], "closed": [{"id": "TSLA-385P-1030", "ticker": "TSLA", "type": "CSP", "strike": 385, "exp": "2026-10-30", "credit": 23.55, "qty": 1, "opened": "2026-09-25", "open_under": 372.11, "open_under_note": "close 9/25 (Yahoo)", "bid": 15.75, "ask": 15.95, "last": 15.56, "mark": 15.85, "iv": 40.2, "delta": -0.7055, "closed": "2026-10-23", "closed_time": "13:34:50 ET", "close_debit": 16.85, "realized": 670.0}, {"id": "SPCX-1525P-1106", "ticker": "SPCX", "type": "CSP", "strike": 152.5, "exp": "2026-11-06", "credit": 11.15, "qty": 2, "opened": "2026-09-29", "open_under": 149.24, "open_under_note": "close 9/29 (Yahoo)", "bid": 28.25, "ask": 30.0, "last": 29.21, "mark": 29.125, "iv": 232.0, "delta": -0.9964, "closed": "2026-11-06", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned (reported Nov 6) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-150P-1106", "ticker": "SPCX", "type": "CSP", "strike": 150, "exp": "2026-11-06", "credit": 9.75, "qty": 6, "opened": "2026-10-20", "opened_time": "15:55 ET", "open_under": 146.98, "open_under_note": "Yahoo 1m bar close 15:55 ET 10/20", "bid": 25.8, "ask": 27.6, "last": 26.13, "mark": 26.7, "iv": 227.9, "delta": -0.9952, "closed": "2026-11-06", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned (reported Nov 6) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-160P-1120", "ticker": "SPCX", "type": "CSP", "strike": 160, "exp": "2026-11-20", "credit": 12.0, "qty": 2, "opened": "2026-10-13", "opened_time": "15:05 ET", "open_under": 156.65, "open_under_note": "Yahoo 1m bar open 15:05 ET 10/13", "bid": 20.8, "ask": 22.65, "last": 22.65, "mark": 21.725, "iv": null, "delta": -0.9941, "closed": "2026-11-20", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned early (reported Nov 20 AM, before expiry) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-150P-1127", "ticker": "SPCX", "type": "CSP", "strike": 150, "exp": "2026-11-27", "credit": 9.27, "qty": 1, "opened": "2026-10-22", "opened_time": "10:57 ET", "open_under": 149.55, "open_under_note": "Yahoo 1m bar close 10:57 ET 10/22", "bid": 33.15, "ask": 34.0, "last": 33.65, "mark": 33.575, "iv": 146.2, "delta": -0.9956, "closed": "2026-11-25", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned early (reported Nov 25 AM, before expiry) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-150P-1127b", "ticker": "SPCX", "type": "CSP", "strike": 150, "exp": "2026-11-27", "credit": 10.55, "qty": 2, "opened": "2026-10-22", "opened_time": "13:24 ET", "open_under": 147.64, "open_under_note": "Yahoo 1m bar close 13:24 ET 10/22", "bid": 33.15, "ask": 34.0, "last": 33.65, "mark": 33.575, "iv": 146.2, "delta": -0.9956, "closed": "2026-11-25", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned early (reported Nov 25 AM, before expiry) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-150P-1127c", "ticker": "SPCX", "type": "CSP", "strike": 150, "exp": "2026-11-27", "credit": 12.5, "qty": 3, "opened": "2026-10-22", "opened_time": "15:53 ET", "open_under": 144.07, "open_under_note": "Yahoo 1m bar close 15:53 ET 10/22", "bid": 33.15, "ask": 34.0, "last": 33.65, "mark": 33.575, "iv": 146.2, "delta": -0.9956, "closed": "2026-11-25", "close_debit": 0.0, "realized": 0.0, "outcome": "assigned", "outcome_note": "assigned early (reported Nov 25 AM, before expiry) \u00b7 premium rolled into share basis, not income"}, {"id": "SPCX-140P-1218", "ticker": "SPCX", "type": "CSP", "strike": 140, "exp": "2026-12-18", "credit": 9.59, "qty": 2, "opened": "2026-11-13", "opened_time": "15:50 ET", "open_under": 140.21, "open_under_note": "Yahoo 1m bar close 15:50 ET 11/13 (fill ~3:50 PM per Dave)", "bid": 6.05, "ask": 6.15, "last": 6.0, "mark": 6.1, "iv": 53.0, "delta": -0.473, "closed": "2026-12-02", "closed_time": "15:40 ET", "close_debit": 6.1, "close_under": 140, "close_under_note": "spot about $140 at 3:40 PM ET fill, per Dave", "realized": 698.0}], "monthly_source": "workbook not found", "events": [{"date": "2026-10-20", "tag": "SPCX earnings", "short": "earnings", "tk": "SPCX", "note": "AMC", "catalyst": true, "time": "webcast 4:30 PM ET", "src": "https://ir.spacex.com/updates/releases-details/2026/SpaceX-to-Post-Third-Quarter-2026-Results-and-Host-Webcast-on-October-20-2026-2026-QssQGye3im/default.aspx"}, {"date": "2026-10-21", "tag": "TSLA earnings", "tk": "TSLA", "note": "AMC", "catalyst": true, "short": "earnings"}, {"date": "2026-10-22", "tag": "SPCX unlock 28%", "tk": "SPCX", "note": "calc", "catalyst": true, "src": "prospectus rule: 2nd full trading day after Q3 results (results 10/20 AMC)", "short": "unlock 28%"}, {"date": "2026-10-26", "tag": "SPCX unlock 7%", "tk": "SPCX", "catalyst": true, "src": "https://thefinancialsciences.com/spacex-lockup-calendar/", "short": "unlock 7%"}, {"date": "2026-10-30", "tag": "Cybercab NHTSA", "tk": "TSLA", "note": "reported", "src": "https://electronmotion.com/2026/10/08/tesla-cybercab/"}, {"date": "2026-11-06", "tag": "152.5P expiry", "tk": "SPCX", "exp": true}, {"date": "2026-11-13", "tag": "Starship F15", "tk": "SPCX", "note": "NET", "src": "https://x.com/SawyerMerritt/status/2118450644252029069"}, {"date": "2026-11-20", "tag": "160P expiry", "tk": "SPCX", "exp": true}, {"date": "2026-11-27", "tag": "150P expiry", "tk": "SPCX", "exp": true}, {"date": "2026-12-08", "tag": "Lockup ends", "tk": "SPCX"}, {"date": "2026-12-09", "tag": "FOMC 2:00 PM ET", "tk": "SPCX", "note": "reported"}, {"date": "2026-12-10", "tag": "Cybercab Miami rides", "tk": "TSLA"}, {"date": "2026-12-11", "tag": "Weekly expiry", "tk": "SPCX"}, {"date": "2026-12-15", "tag": "EU FSD vote", "tk": "TSLA"}, {"date": "2026-12-18", "tag": "Monthly expiry", "tk": "SPCX"}], "market": {"SPCX": {"spot": 137.98, "prev": 135.12, "iv30": 55.099, "atm": {"iv": 55.8, "strike": 140.0, "exp": "2027-01-08"}, "iv_rank": null, "ts": "2026-12-09 21:00:00"}, "TSLA": {"spot": 349.02, "prev": 364.7, "iv30": 49.253, "atm": {"iv": 49.3, "strike": 350.0, "exp": "2027-01-08"}, "iv_rank": null, "ts": "2026-12-09 21:00:00"}}, "refreshed_utc": "2026-12-09 21:00:00Z", "refreshed_run": "2026-12-09T21:56:32.376185+00:00", "redeploy": {"as_of": "2026-12-09 21:00:00", "candidate": {"strike": 140.0, "exp": "2027-01-08", "dte": 30, "bid": 9.25, "delta": -0.498, "iv": 55.8, "ann": 80.4}, "note": "bid-based; 30-45 DTE; 0.40-0.55\u0394"}, "assigned": [{"id": "SPCX-ASG-1525", "ticker": "SPCX", "shares": 200, "assigned": "2026-11-06", "strike": 152.5, "credit": 11.15, "basis": 141.35, "src": "2\u00d7 6 Nov 152.5P (sold 9/29 @ 11.15)", "note": "assigned (reported Nov 6)", "lot_type": "wheel"}, {"id": "SPCX-ASG-150-1127", "ticker": "SPCX", "shares": 100, "assigned": "2026-11-25", "strike": 150.0, "credit": 9.27, "basis": 140.73, "src": "1\u00d7 27 Nov 150P (sold 10/22 @ 9.27)", "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)", "lot_type": "wheel"}, {"id": "SPCX-ASG-150-1127b", "ticker": "SPCX", "shares": 200, "assigned": "2026-11-25", "strike": 150.0, "credit": 10.55, "basis": 139.45, "src": "2\u00d7 27 Nov 150P (sold 10/22 @ 10.55)", "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)", "lot_type": "wheel"}, {"id": "SPCX-ASG-150-1127c", "ticker": "SPCX", "shares": 300, "assigned": "2026-11-25", "strike": 150.0, "credit": 12.5, "basis": 137.5, "src": "3\u00d7 27 Nov 150P (sold 10/22 @ 12.50)", "note": "assigned early (reported Nov 25 AM, overnight Nov 24\u201325)", "lot_type": "wheel"}, {"id": "SPCX-BUY-135-1208", "ticker": "SPCX", "shares": 900, "assigned": "2026-12-08", "strike": 135.0, "credit": 0.0, "basis": 135.0, "src": "Bought 900 @ $135.00 (3:59 PM ET, swap-back after TSLA sale)", "note": "Purchased, not assigned. Bought within 30 days of the Dec 1 SPCX loss sale, so any part of that loss not already matched to the Nov 25 lots may be deferred into this lot's basis. Confirm with CPA.", "lot_type": "swap_back"}], "merger_swaps": [{"id": "SWAP-2026-12-01", "status": "closed", "opened": "2026-12-01", "note": "Merger repositioning \u00b7 interruption of the wheel, still counts toward income goals until sold or converted", "sold": [{"ticker": "SPCX", "shares": 600, "from_id": "SPCX-ASG-150", "assigned": "2026-11-06", "strike": 150.0, "credit": 9.75, "basis": 140.25, "price": 137.75, "time": "15:57 ET", "realized": -1500.0, "src": "6\u00d7 6 Nov 150P (sold 10/20 @ 9.75)"}, {"ticker": "SPCX", "shares": 200, "from_id": "SPCX-ASG-160", "assigned": "2026-11-20", "strike": 160.0, "credit": 12.0, "basis": 148.0, "price": 137.75, "time": "15:57 ET", "realized": -2050.0, "src": "2\u00d7 20 Nov 160P (sold 10/13 @ 12.00)"}], "bought": {"ticker": "TSLA", "shares": 275, "price": 424.7, "time": "15:58 ET", "cost": 116792.5}, "spcx_proceeds": 110200.0, "spcx_basis_sold": 113750.0, "realized_spcx": -3550.0, "extra_cash": 6592.5, "combined_basis": 120342.5, "basis_per_share": 437.61, "entry_ratio": 3.083, "tax_note": "Wash sale \u2014 LIKELY APPLIES: 600 SPCX acquired Nov 25 (Nov 27 $150P early assignment) were bought within 30 days before the Dec 1 loss sale. The \u2212$3,550 loss is likely disallowed (all or part) and added to the basis of those replacement lots. Confirm lot matching with CPA.", "tax_warn": "The Dec 18 $140P wash-sale warning is now moot: those puts were bought to close on Dec 2, not assigned. A wash-sale replacement would still apply if any SPCX is bought on or before Dec 31, 2026 (30 days after the Dec 1 sale).", "collateral_note": "TSLA shares can secure puts only via margin or portfolio margin. In a cash account, CSPs need cash. Free cash is UNKNOWN.", "closed": "2026-12-08", "sold_tsla": {"ticker": "TSLA", "shares": 275, "price": 357.8, "time": "~14:10 ET", "proceeds": 98395.0, "realized": -18397.5}, "round_trip_pl": -21947.5, "close_note": "Sold 275 TSLA @ $357.80 on Dec 8 after merger talks ended (Dec 7 8-K). TSLA realized -$18,397.50; full swap round trip vs combined basis $120,342.50 = -$21,947.50. Wash sale: avoid buying TSLA through Jan 7, 2027. Any SPCX bought on or before Dec 31 still triggers the Dec 1 SPCX wash-sale note."}], "history": [{"date": "2026-12-01", "tag": "Merger swap", "tk": "SPCX", "note": "Sold 800 SPCX @ $137.75 (3:57 PM ET): 600 from the Nov 6 $150P lot (net basis $140.25, \u2212$1,500) and 200 from the Nov 20 $160P lot (net basis $148.00, \u2212$2,050). Bought 275 TSLA @ $424.70 (3:58 PM ET), cost $116,792.50. Extra cash used $6,592.50. Combined basis $120,342.50 ($437.61/sh). Realized SPCX P/L \u2212$3,550 is held out of wheel-income totals (see tax note).", "type": "merger"}, {"date": "2026-12-02", "tag": "Closed 140P", "tk": "SPCX", "note": "Bought to close 2\u00d7 Dec 18 $140P @ $6.10 (3:40 PM ET, SPCX about $140) against the $9.59 credit. Realized +$698 ((9.59 \u2212 6.10) \u00d7 2 \u00d7 100). $28,000 collateral released. Counts as December wheel income.", "type": "closed"}, {"date": "2026-12-08", "tag": "Swap closed", "tk": "TSLA", "note": "Sold 275 TSLA @ $357.80 (about 2:10 PM ET). Proceeds $98,395. Realized -$18,397.50 vs $424.70 cost. Swap round trip -$21,947.50 vs combined basis. Held out of wheel-income totals.", "type": "merger"}, {"date": "2026-12-08", "tag": "Bought SPCX", "tk": "SPCX", "note": "Bought 900 SPCX @ $135.00 (3:59 PM ET), cost $121,500. Funded by $98,395 TSLA proceeds plus $23,105 cash. SPCX now 1,700 shares (800 assigned + 900 bought). Wash-sale note: SPCX bought within 30 days of the Dec 1 loss sale.", "type": "merger"}], "progress_baseline": {"date": "2026-12-08", "spcx_close": 135.13, "shares": 1700}}</script>
 <script>
 /* ===== EVENTS (manual edits) =====
-   Base events live in data.json -> "events". Add/override here: {date:'YYYY-MM-DD', tag:'2-3 words', tk:'TSLA'|'SPCX', note:'est'|'NET'|'AMC', catalyst:true}
-   catalyst:true => counts for the "through event" chip on positions expiring after it. */
+   Base events live in data.json -> "events". Add/override here: {date:'YYYY-MM-DD', tag:'2-3 words', tk:'TSLA'|'SPCX', note:'est'|'NET'|'AMC', catalyst:true} */
 const EVENTS = [
 ];
-/* ================================== */
 const C={TSLA:'#E31937',SPCX:'#3B82F6'};
+const CT={TSLA:'#ff8793',SPCX:'#8db8ff'};
 let DATA=JSON.parse(document.getElementById('wheel-data').textContent||'{}');
 const $=id=>document.getElementById(id);
 const nz=v=>v!==null&&v!==undefined&&!isNaN(v);
-// lot_type (data.json) wins; fallback: purchased lots are ids '-BUY-' / src 'Bought...'
 const isSwapBack=a=>a.lot_type?a.lot_type==='swap_back':(/-BUY-/.test(a.id||'')||/^bought/i.test(a.src||''));
 const usd=(v,s)=>nz(v)?(s&&v>0?'+':v<0?'−':'')+'\u2060$\u2060'+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0}):'—';
 const f2=v=>nz(v)?v.toFixed(2):'—';
@@ -93,27 +127,57 @@ const cls=v=>!nz(v)?'m':v>0?'g':v<0?'r':'';
 const day=s=>new Date(s+'T12:00:00');
 function today(){const t=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));t.setHours(12,0,0,0);return t}
 const dte=e=>Math.round((day(e)-today())/864e5);
-const md=s=>day(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const md=s=>s?day(s).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'—';
+const mdy=s=>s?day(s).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—';
+const addDays=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const U='<b class="unk">UNKNOWN</b>';
+const val=(v,f,c)=>nz(v)?`<b class="${c===undefined?cls(v):c}">${f(v)}</b>`:U;
+const row=(l,v,x,t)=>`<div class="sr n${t?' tot':''}"><span class="lbl">${l}</span>${v}${x?`<span class="m sx">${x}</span>`:''}</div>`;
+const pc=t=>t==='CSP'?'P':'C';
+/* ---------- UI state (open/closed sections), remembered on this device ---------- */
+const UIKEY='wheel-ui-v1',DEF={realized:1,unreal:1,quick:1};
+let UI={};try{UI=JSON.parse(localStorage.getItem(UIKEY)||'{}')||{}}catch(e){UI={}}
+if(/^#(history|tax|upcoming)$/.test(location.hash)){UI[location.hash.slice(1)]=true}
+const isOpen=k=>((k in UI)?UI[k]:DEF[k])?' open':'';
+document.addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.k;if(!k)return;UI[k]=e.target.open;try{localStorage.setItem(UIKEY,JSON.stringify(UI))}catch(x){}},true);
+const acc=(k,title,hl,body,extra)=>`<details class="acc" data-k="${k}" id="s-${k}"${isOpen(k)}><summary><div class="ht"><span class="tt">${title}</span><span class="hl2 n">${hl}</span></div><span class="chev">›</span></summary><div class="bd">${body}</div></details>`;
+const sub=(k,label,line,valHtml,body,xtra)=>`<details class="subacc" data-k="${k}"${isOpen(k)}><summary><div class="ht"><span class="tt2">${label}</span><span class="hl2 n">${line}</span></div><div class="sv n">${valHtml}</div><span class="chev">›</span>${xtra||''}</summary><div class="bd">${body}</div></details>`;
+/* ---------- history types ---------- */
+const TY={put_open:['Put opened','c-b','#3B82F6'],closed:['Closed','c-g','#22e58a'],assigned:['Assigned','c-a','#ffb020'],stock:['Stock buy/sell','c-p','#b78cff'],merger:['Merger','c-k','#ff7ab8'],note:['Note','c-m','#9aa0b2']};
+const hType=h=>h.type&&TY[h.type]?h.type:(/swap|merger/i.test(h.tag||'')?'merger':/assign/i.test(h.tag||'')?'assigned':/clos|expir|roll/i.test(h.tag||'')?'closed':/open|sold put|csp/i.test(h.tag||'')?'put_open':/bought|buy|sold|sell/i.test(h.tag||'')?'stock':'note');
+const tkChip=t=>t?`<span class="chip" style="background:${(C[t]||'#555')}33;color:${CT[t]||'#ccc'}">${t}</span>`:'';
+const txRow=t=>`<div class="tx2" data-t="${t.type}" style="border-color:${TY[t.type][2]}"><div class="txl"><div class="txh"><span class="n" style="font-weight:800;font-size:16px">${md(t.date)}</span><span class="chip ${TY[t.type][1]}">${TY[t.type][0]}</span>${tkChip(t.tk)}</div><div class="txt">${t.title}</div>${t.note?`<div class="lbl nt">${t.note}</div>`:''}</div>${t.amt?`<b class="n ${t.ac||''}">${t.amt}</b>`:''}</div>`;
+let HF=null; // active history filter (type) or null
+function applyFilter(){
+ document.querySelectorAll('#hist-list .tx2').forEach(r=>{r.style.display=(!HF||r.dataset.t===HF)?'':'none'});
+ document.querySelectorAll('#hist-list .mg').forEach(g=>{g.style.display=[...g.querySelectorAll('.tx2')].some(r=>r.style.display!=='none')?'':'none'});
+ document.querySelectorAll('.fchip').forEach(c=>{c.classList.toggle('on',HF===c.dataset.f);c.classList.toggle('off',!!HF&&HF!==c.dataset.f)});
+}
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.fchip');if(!c)return;e.preventDefault();HF=HF===c.dataset.f?null:c.dataset.f;applyFilter()});
+/* ---------- render ---------- */
 function render(){
  const D=DATA,mk=D.market||{},evs=[...(D.events||[]),...EVENTS].sort((a,b)=>a.date.localeCompare(b.date));
- let tot=0,ok=true,res=0;
- $('cards').innerHTML=(D.positions||[]).map(p=>{
-  const m=mk[p.ticker]||{},spot=m.spot,mark=p.mark,cr=p.credit,q=p.qty;
-  const pl=nz(mark)?(cr-mark)*100*q:null; if(nz(pl))tot+=pl;else ok=false; res+=p.strike*100*q;
+ const sp=(mk.SPCX||{}).spot,spPrev=(mk.SPCX||{}).prev,GOAL=4000,now=today();
+ const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+ /* open options */
+ let tot=0,okP=true,res=0;
+ const posCard=p=>{
+  const m=mk[p.ticker]||{},spot=m.spot,mark=p.mark,cr=p.credit,q=p.qty,isP=p.type==='CSP',L=pc(p.type);
+  const pl=nz(mark)?(cr-mark)*100*q:null; if(nz(pl))tot+=pl;else okP=false; if(isP)res+=p.strike*100*q;
   const chg=nz(mark)?mark-cr:null,chgp=nz(mark)?(mark/cr-1)*100:null,cap=nz(mark)?(1-mark/cr)*100:null;
-  const d=dte(p.exp),age=-dte(p.opened),be=p.strike-cr,dist=nz(spot)?(spot/p.strike-1)*100:null;
+  const d=dte(p.exp),age=-dte(p.opened),be=isP?p.strike-cr:p.strike+cr,dist=nz(spot)?(isP?spot/p.strike-1:p.strike/spot-1)*100:null;
   const tg=age<=7?50:80,tf=1-tg/100;const amb=d<=25||(nz(cap)&&cap>=tg);
   const ch=[];
   if(nz(mark)&&mark<=cr*tf)ch.push([tg+'% HIT','c-g']);else if(nz(mark)&&mark<=cr*(tf+.05))ch.push(['near '+tg+'%','c-a']);else ch.push(['target '+tg+'% · $'+(cr*tf).toFixed(2),'c-b']);
   if(d<=20)ch.push(['≤20 DTE · manage now','c-a']);else if(d<=25)ch.push(['manage-by 21 · DTE 20–25','c-a']);
-  const rc=(D.redeploy||{}).candidate;if(rc&&p.ticker==='SPCX'&&p.type==='CSP'&&nz(mark)){const ah=mark/p.strike*365/Math.max(d,1)*100;ch.push([(rc.ann>ah?'redeploy > hold':'hold > redeploy')+' · '+Math.round(rc.ann)+'% vs '+Math.round(ah)+'%',rc.ann>ah?'c-a':'c-m'])}
+  const rc=(D.redeploy||{}).candidate;if(rc&&p.ticker==='SPCX'&&isP&&nz(mark)){const ah=mark/p.strike*365/Math.max(d,1)*100;ch.push([(rc.ann>ah?'redeploy > hold':'hold > redeploy')+' · '+Math.round(rc.ann)+'% vs '+Math.round(ah)+'%',rc.ann>ah?'c-a':'c-m'])}
   const thr=evs.filter(e=>e.catalyst&&e.date>=today().toISOString().slice(0,10)&&e.date<=p.exp&&(!e.tk||e.tk===p.ticker));
   if(thr.length)ch.push(['thru '+thr.map(e=>(e.short||e.tag)+(e.note==='est'?' est':e.note==='calc'?' calc':'')).join(' · '),'c-b']);
   if(nz(dist)&&dist<0)ch.push(['ITM','c-r']);
   const barc=!nz(cap)?'#444':cap<0?'var(--r)':cap>=tg?'var(--a)':'var(--g)';
   return `<div class="card ${amb?'amb':''}" style="border-color:${C[p.ticker]}">
-  <div class="top"><div class="tk" style="color:${C[p.ticker]}">${p.ticker}<span>${p.strike}P · ${md(p.exp)}${' · '+(nz(p.qty)?p.qty+'×':'—')}</span></div>
-   <div><div class="pl n ${cls(pl)}">${usd(pl,1)}</div><div class="lbl n" style="margin-top:2px">Reserved <b style="color:var(--tx);font-size:1.25em">${nz(p.qty)?usd(p.strike*100*p.qty):'—'}</b></div></div></div>
+  <div class="top"><div class="tk" style="color:${C[p.ticker]}">${p.ticker}<span>${p.strike}${L} · ${md(p.exp)}${' · '+(nz(p.qty)?p.qty+'×':'—')} · sold</span></div>
+   <div><div class="pl n ${cls(pl)}">${usd(pl,1)}</div><div class="lbl n" style="margin-top:2px">${isP?'Reserved':'Covered'} <b style="color:var(--tx);font-size:1.25em">${nz(p.qty)?usd(p.strike*100*p.qty):'—'}</b></div></div></div>
   <div class="grid n">
    <div><span class="lbl">Spot</span><b>${f2(spot)}</b></div>
    <div><span class="lbl">Open @</span><b>${f2(p.open_under)}</b></div>
@@ -126,121 +190,172 @@ function render(){
    <div><span class="lbl">Max kept</span><b class="${amb&&cap>=50?'a':cls(cap)}">${pct(cap)}</b></div>
   </div>
   <div class="bar"><i style="width:${nz(cap)?Math.max(0,Math.min(100,cap)):0}%;background:${barc}"></i><u style="left:${tg}%"></u></div>
-  <div class="chips">${ch.map(c=>`<span class="chip ${c[1]}">${c[0]}</span>`).join('')||'<span class="chip c-m">hold zone</span>'}</div></div>`}).join('')||'<div class="lbl">No open puts</div>';
-
-  // shares (live spot from market header): grouped; per-lot detail lives on history.html
-  {const A=D.assigned||[];
-   if(!A.length){$('asgwrap').style.display='none';$('urwrap').style.display='none'}else{$('asgwrap').style.display='';$('urwrap').style.display='';
-   const grp=(arr,sub)=>{if(!arr.length)return null;let sh=0,cost=0,mv=0,ok=true;
-    arr.forEach(a=>{const sp=(mk[a.ticker]||{}).spot;sh+=a.shares;cost+=a.basis*a.shares;if(nz(sp))mv+=sp*a.shares;else ok=false});
-    const tk=arr[0].ticker,sp=(mk[tk]||{}).spot,pl=ok?mv-cost:null,plp=ok&&cost?pl/cost*100:null;
-    return {sh,cost,mv:ok?mv:null,pl,plp,html:`<div class="card" style="border-color:${C[tk]}">
-    <div class="top"><div class="tk" style="color:${C[tk]}">${tk}<span>${sh.toLocaleString()} sh · ${sub(arr)}</span></div>
-     <div><div class="pl n ${cls(pl)}">${usd(pl,1)}</div><div class="lbl n" style="margin-top:2px">vs net cost <b class="${cls(plp)}" style="font-size:1.25em">${pct(plp,1)}</b></div></div></div>
-    <div class="grid n">
-     <div><span class="lbl">Spot</span><b>${f2(sp)}</b></div>
-     <div><span class="lbl">Net cost / sh</span><b>${f2(cost/sh)}</b></div>
-     <div><span class="lbl">Mkt value</span><b>${usd(ok?mv:null)}</b></div>
-     <div><span class="lbl">Cost (net)</span><b>${usd(cost)}</b></div>
-    </div></div>`}};
-   const gA=grp(A.filter(a=>!isSwapBack(a)),arr=>'Wheel lot (assigned) · blended net '+f2(arr.reduce((s,a)=>s+a.basis*a.shares,0)/arr.reduce((s,a)=>s+a.shares,0)));
-   const gB=grp(A.filter(isSwapBack),arr=>'Swap-back lot (non-wheel) · bought '+[...new Set(arr.map(a=>md(a.assigned)))].join(', ')+' @ '+f2(arr.reduce((s,a)=>s+a.basis*a.shares,0)/arr.reduce((s,a)=>s+a.shares,0)));
-   const gs=[gA,gB].filter(Boolean),sh=gs.reduce((s,g)=>s+g.sh,0),cost=gs.reduce((s,g)=>s+g.cost,0),okT=gs.every(g=>nz(g.pl)),tpl=okT?gs.reduce((s,g)=>s+g.pl,0):null;
-   const rows=gs.map(g=>g.html);
-   rows.push(`<div class="mo n" style="border:1px solid var(--line);flex-wrap:wrap"><div class="lbl">Total ${sh.toLocaleString()} sh · net cost ${usd(cost)} (${f2(cost/sh)}/sh)</div><b class="${cls(tpl)}">${usd(tpl,1)}</b> <span class="m" style="font-size:13px">${pct(okT?tpl/cost*100:null,1)}</span></div>`);
-   $('asg').innerHTML=rows.join('');
-   $('urpl').textContent=okT?usd(tpl,1):'—';$('urpl').className='big n '+(okT?cls(tpl):'m');
-   $('ursub').textContent=sh.toLocaleString()+' sh vs net cost '+(okT?pct(tpl/cost*100,1):'—');
-  }}
-  // redeploy candidate (from refresh.py)
-  {const rd=D.redeploy,c=rd&&rd.candidate;
-   $('rdwrap').innerHTML=`<div class="sec"><span class="lbl">Redeploy candidate · SPCX put</span><span class="lbl n" style="font-size:12px">${rd&&rd.as_of?'as of '+rd.as_of.slice(5,16)+' UTC':'—'}</span></div>`+(c?`<div class="card" style="border-color:${C.SPCX}"><div class="top"><div class="tk" style="color:${C.SPCX}">SPCX<span>${f2(c.strike)}P · ${md(c.exp)} · ${c.dte}d</span></div><div><div class="pl n g">${nz(c.ann)?Math.round(c.ann)+'%':'—'}</div><div class="lbl">annualized</div></div></div><div class="grid n"><div><span class="lbl">Bid</span><b>${f2(c.bid)}</b></div><div><span class="lbl">Delta</span><b>${f2(c.delta)}</b></div><div><span class="lbl">IV</span><b>${nz(c.iv)?c.iv.toFixed(1)+'%':'—'}</b></div><div><span class="lbl">Note</span><b style="font-size:14px;font-weight:600">${rd.note||''}</b></div></div></div>`:`<div class="mo"><div class="lbl">${rd?'No put in band · '+(rd.note||''):'UNKNOWN'}</div></div>`);}
- $('tpl').textContent=ok?usd(tot,1):'—';$('tpl').className='big n '+(ok?cls(tot):'m');
- $('res').textContent=usd(res);
- const r=D.refreshed_utc?new Date(D.refreshed_utc):null;
- $('ts').textContent=r?r.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET':'—';
- $('ivrow').innerHTML=Object.keys(C).sort((x,y)=>(x==='SPCX'?-1:1)-(y==='SPCX'?-1:1)).map(t=>{const ref=t!=='SPCX'&&!(D.positions||[]).some(x=>x.ticker===t)&&!(D.assigned||[]).some(x=>x.ticker===t);const a=(mk[t]||{}).atm,iv=a?a.iv:null,rk=(mk[t]||{}).iv_rank;
-  return `<div class="iv n" style="border-color:${C[t]}"><span class="lbl" style="color:${C[t]};width:100%">${t} ATM IV${ref?' · reference — not held':''} · spot ${f2((mk[t]||{}).spot)}${nz((mk[t]||{}).spot)&&nz((mk[t]||{}).prev)?' ('+pct(((mk[t]||{}).spot/(mk[t]||{}).prev-1)*100,1)+' vs prev)':''}</span><b class="${nz(iv)&&iv<50?'a':''}">${nz(iv)?iv.toFixed(1)+'%':'—'}</b><span class="lbl">Rk ${nz(rk)?rk:'—'}</span>${nz(iv)&&iv<50?'<span class="chip c-a">PREF IV MISSED</span>':''}</div>`}).join('');
-  // monthly from closed trades
-  const cl=D.closed||[],mons={};const st=new Date(2026,9,1),now=today();
-  const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-  for(let d=new Date(st);d<=now;d.setMonth(d.getMonth()+1))mons[ym(d)]=0;
-  const rz=c=>c.outcome==='assigned'?0:(c.credit-(c.debit??c.close_debit))*100*c.qty;
-  cl.forEach(c=>{const k=c.closed.slice(0,7);mons[k]=(mons[k]||0)+rz(c)});
-  const base=res;let ytd=0;
-  const mh=Object.entries(mons).reverse().map(([k,v])=>{ytd+=v;const n=cl.filter(c=>c.closed.slice(0,7)===k).length;
-   return `<div class="mo n"><div class="lbl">${day(k+'-15').toLocaleDateString('en-US',{month:'short',year:'numeric'})} · ${n} closed</div><b class="${cls(v)}">${usd(v)}</b> <span class="m" style="font-size:11px">${pct(res?v/base*100:null)}</span></div>`});
-  mh.unshift(`<div class="mo n" style="border:1px solid var(--line)"><div class="lbl">Since Oct 1 · ${cl.length} closed</div><b class="${cls(ytd)}">${usd(ytd)}</b> <span class="m" style="font-size:11px">${pct(res?ytd/base*100:null)}</span></div>`);
-  $('months').innerHTML=mh.join('');{const ck=ym(now),cv=mons[ck]||0;$('mlbl').textContent=now.toLocaleDateString('en-US',{month:'long'})+' income';$('mtd').textContent=usd(cv);$('mtd').className='big n '+cls(cv);$('mgp').textContent=Math.round(cv/40)+'%';}
-  // ===== PROGRESS scorecard (all values from data.json; missing => UNKNOWN) =====
-  {const U='<b class="unk">UNKNOWN</b>',sp=(mk.SPCX||{}).spot,As=(D.assigned||[]).filter(a=>a.ticker==='SPCX'),GOAL=4000;
-   const val=(v,f,c)=>nz(v)?`<b class="${c===undefined?cls(v):c}">${f(v)}</b>`:U;
-   const row=(l,v,x,t)=>`<div class="sr n${t?' tot':''}"><span class="lbl">${l}</span>${v}${x?`<span class="m sx">${x}</span>`:''}</div>`;
-   const W=As.filter(a=>!isSwapBack(a)),B=As.filter(isSwapBack);
-   const tot=(arr,f)=>arr.reduce((s,a)=>s+f(a),0);
-   const wSh=tot(W,a=>a.shares),wCost=tot(W,a=>a.basis*a.shares),wB=wSh?wCost/wSh:null;
-   const bSh=tot(B,a=>a.shares),bCost=tot(B,a=>a.basis*a.shares),bB=bSh?bCost/bSh:null;
-   const wUnr=nz(sp)&&W.length?(sp-wB)*wSh:null,bUnr=nz(sp)&&B.length?(sp-bB)*bSh:null;
-   // swap realized round trip (from merger_swaps)
-   const S=(D.merger_swaps||[]).filter(w=>w.status==='closed'||w.closed);
-   const rt=!S.length?null:S.reduce((s,w)=>{if(s===null)return null;let r=nz(w.round_trip_pl)?w.round_trip_pl:null;
-    if(r===null){const a=nz(w.realized_spcx)?w.realized_spcx:((w.sold||[]).length&&(w.sold||[]).every(l=>nz(l.realized))?(w.sold||[]).reduce((q,l)=>q+l.realized,0):null);const b=w.sold_tsla&&nz(w.sold_tsla.realized)?w.sold_tsla.realized:null;r=nz(a)&&nz(b)?a+b:null}
-    return r===null?null:s+r},0);
-   const optInc=D.closed?cl.reduce((s,c)=>s+rz(c),0):null;
-   const wheelT=nz(optInc)&&nz(wUnr)?optInc+wUnr:null;
-   const swapNet=nz(rt)&&nz(bUnr)?rt+bUnr:null;
-   const allIn=nz(wheelT)&&nz(swapNet)?wheelT+swapNet:null;
-   const sw0=S.length===1?S[0]:null;
-   // ===== WHEEL =====
-   const months=Object.keys(mons).length,cm=mons[ym(now)];
-   const byK={};W.forEach(a=>{if(nz(a.strike)){const k=a.strike;byK[k]=(byK[k]||0)+(a.shares||0)}});
-   const ccL=Object.keys(byK).map(Number).sort((x,y)=>x-y).map(k=>{const line=k*1.1,g=nz(sp)?line-sp:null;return {k,sh:byK[k],line,g}});
-   const wgap=nz(sp)&&nz(wB)?sp-wB:null;
-   const WH=`<div class="card prog" style="border-color:var(--g)"><div class="ph"><span class="lbl">Wheel</span><span class="lbl">${wSh?wSh.toLocaleString()+' sh · wheel lot':''}</span></div>
-    ${row('Option income (closed)',val(optInc,v=>usd2(v,1)))}
-    ${row('Wheel lot · unrealized',val(wUnr,v=>usd2(v,1)),nz(wB)?'basis $'+f2(wB)+(nz(sp)?' · spot $'+f2(sp):''):'')}
-    ${row('Wheel total',val(wheelT,v=>usd2(v,1)),'',1)}
-    ${row(now.toLocaleDateString('en-US',{month:'long'})+' income (this month)',D.closed?val(cm,v=>usd(v,1)):U,D.closed&&nz(cm)?Math.round(cm/GOAL*100)+'% of $'+GOAL.toLocaleString():'')}
-    ${row('Year to date · since Oct 1',D.closed?val(ytd,v=>usd(v,1)):U,D.closed?Math.round(ytd/(GOAL*months)*100)+'% of $'+(GOAL*months).toLocaleString()+' ('+months+' mo × $'+GOAL.toLocaleString()+')':'')}
-    ${row('Wheel lot vs its basis',nz(wgap)?`<b class="${cls(wgap)}">${wgap>=0?'+':'−'}$${Math.abs(wgap).toFixed(2)}/sh</b>`:U,nz(wgap)?pct((sp/wB-1)*100,1):'')}
-    <div class="sec" style="margin:10px 0 0"><span class="lbl">CC lines · +10% over original put strike · ~0.50Δ calls · wheel lots only</span></div>
-    ${ccL.length?ccL.map(c=>{const hit=nz(c.g)&&c.g<=0;const tag=nz(c.g)?(hit?'<span class="chip c-g">CC ZONE (~0.50Δ)</span>':'<span class="chip c-a">TOO EARLY FOR CC</span>'):'<span class="chip c-m">CC line UNKNOWN</span>';return row(c.sh.toLocaleString()+' sh · '+f2(c.k)+'P strike → CC line',val(c.line,f2,''),nz(c.g)?(hit?'spot '+pct(-c.g/sp*100)+' above it':'needs +$'+c.g.toFixed(2)+' (+'+(c.g/sp*100).toFixed(1)+'%)'):'')+'<div class="chips" style="margin:0 0 6px">'+tag+'</div>'}).join(''):'<div class="lbl">CC lines UNKNOWN</div>'}</div>`;
-   // ===== MERGER SWAP =====
-   const be=nz(rt)&&nz(bB)&&bSh?bB+(-rt)/bSh:null;
-   const need=nz(be)&&nz(sp)?be-sp:null,even=nz(swapNet)&&swapNet>=0;
-   let prog=null;
-   if(nz(rt)&&rt<0&&nz(bUnr))prog=Math.max(0,Math.min(100,bUnr/(-rt)*100));
-   else if(nz(rt)&&rt>=0)prog=100;
-   const SW=`<div class="card prog" style="border-color:var(--a)"><div class="ph"><span class="lbl">Merger swap · non-wheel</span><span class="lbl">${sw0?md(sw0.opened)+' → '+md(sw0.closed):''}</span></div>
-    ${row('Realized round trip',val(rt,v=>usd2(v,1)),sw0&&nz(sw0.realized_spcx)&&sw0.sold_tsla&&nz(sw0.sold_tsla.realized)?'SPCX '+usd2(sw0.realized_spcx,1)+' + TSLA '+usd2(sw0.sold_tsla.realized,1):'')}
+  <div class="chips">${ch.map(c=>`<span class="chip ${c[1]}">${c[0]}</span>`).join('')}</div></div>`};
+ const P=D.positions||[];
+ const posHtml=P.map(posCard).join('');
+ const openPL=P.length?(okP?tot:null):0;
+ /* redeploy */
+ const rd=D.redeploy,rc=rd&&rd.candidate;
+ const rdHtml=`<div class="sec"><span class="lbl">Redeploy candidate · SPCX put</span><span class="lbl n" style="font-size:12px">${rd&&rd.as_of?'as of '+rd.as_of.slice(5,16)+' UTC':'—'}</span></div>`+(rc?`<div class="card" style="border-color:${C.SPCX}"><div class="top"><div class="tk" style="color:${C.SPCX}">SPCX<span>${f2(rc.strike)}P · ${md(rc.exp)} · ${rc.dte}d</span></div><div><div class="pl n g">${nz(rc.ann)?Math.round(rc.ann)+'%':'—'}</div><div class="lbl">annualized</div></div></div><div class="grid n"><div><span class="lbl">Bid</span><b>${f2(rc.bid)}</b></div><div><span class="lbl">Delta</span><b>${f2(rc.delta)}</b></div><div><span class="lbl">IV</span><b>${nz(rc.iv)?rc.iv.toFixed(1)+'%':'—'}</b></div><div><span class="lbl">Note</span><b style="font-size:14px;font-weight:600">${rd.note||''}</b></div></div></div>`:`<div class="empty">${rd?'No put in band · '+(rd.note||''):'UNKNOWN'}</div>`);
+ /* closed → monthly income */
+ const cl=D.closed||[],mons={};const st=new Date(2026,9,1);
+ for(let d=new Date(st);d<=now;d.setMonth(d.getMonth()+1))mons[ym(d)]=0;
+ const rz=c=>c.outcome==='assigned'?0:(c.credit-(c.debit??c.close_debit))*100*c.qty;
+ cl.forEach(c=>{const k=c.closed.slice(0,7);mons[k]=(mons[k]||0)+rz(c)});
+ let ytd=0;Object.values(mons).forEach(v=>ytd+=v);
+ const months=Object.keys(mons).length,cm=mons[ym(now)],monShort=now.toLocaleDateString('en-US',{month:'short'}),monLong=now.toLocaleDateString('en-US',{month:'long'});
+ const hasC=!!D.closed;
+ /* lots */
+ const As=(D.assigned||[]).filter(a=>a.ticker==='SPCX'),W=As.filter(a=>!isSwapBack(a)),B=As.filter(isSwapBack);
+ const sum=(arr,f)=>arr.reduce((s,a)=>s+f(a),0);
+ const wSh=sum(W,a=>a.shares),wB=wSh?sum(W,a=>a.basis*a.shares)/wSh:null,bSh=sum(B,a=>a.shares),bB=bSh?sum(B,a=>a.basis*a.shares)/bSh:null;
+ const wUnr=nz(sp)&&W.length?(sp-wB)*wSh:null,bUnr=nz(sp)&&B.length?(sp-bB)*bSh:null;
+ const S=(D.merger_swaps||[]).filter(w=>w.status==='closed'||w.closed);
+ const rt=!S.length?null:S.reduce((s,w)=>{if(s===null)return null;let r=nz(w.round_trip_pl)?w.round_trip_pl:null;
+  if(r===null){const a=nz(w.realized_spcx)?w.realized_spcx:((w.sold||[]).length&&(w.sold||[]).every(l=>nz(l.realized))?(w.sold||[]).reduce((q,l)=>q+l.realized,0):null);const b=w.sold_tsla&&nz(w.sold_tsla.realized)?w.sold_tsla.realized:null;r=nz(a)&&nz(b)?a+b:null}
+  return r===null?null:s+r},0);
+ const optInc=hasC?cl.reduce((s,c)=>s+rz(c),0):null;
+ const wheelT=nz(optInc)&&nz(wUnr)?optInc+wUnr:null,swapNet=nz(rt)&&nz(bUnr)?rt+bUnr:null,allIn=nz(wheelT)&&nz(swapNet)?wheelT+swapNet:null;
+ const sw0=S.length===1?S[0]:null;
+ const be=nz(rt)&&nz(bB)&&bSh?bB+(-rt)/bSh:null,need=nz(be)&&nz(sp)?be-sp:null,even=nz(swapNet)&&swapNet>=0;
+ let prog=null;if(nz(rt)&&rt<0&&nz(bUnr))prog=Math.max(0,Math.min(100,bUnr/(-rt)*100));else if(nz(rt)&&rt>=0)prog=100;
+ const bl=D.progress_baseline,blOk=bl&&nz(bl.spcx_close)&&nz(bl.shares),sr=blOk&&nz(sp)?(sp-bl.spcx_close)*bl.shares:null;
+ const spChg=nz(sp)&&nz(spPrev)?(sp/spPrev-1)*100:null;
+ /* ===== SUMMARY STRIP ===== */
+ const stile=(l,v,s,c)=>`<div class="st" style="border-color:${c}"><span class="lbl">${l}</span><span class="v n">${v}</span><span class="s n">${s||'&nbsp;'}</span></div>`;
+ const strip=`<div class="sumstrip">
+  ${stile(monLong+' wheel income',hasC?`<b class="${cls(cm)}">${usd(cm,1)}</b>`:U,hasC&&nz(cm)?Math.round(cm/GOAL*100)+'% of $'+GOAL.toLocaleString()+' goal':'','var(--g)')}
+  ${stile('All-in P/L',nz(allIn)?`<b class="${cls(allIn)}">${usd(allIn,1)}</b>`:U,'wheel + swap · since Sep 25','#8db8ff')}
+  ${stile('SPCX',nz(sp)?'$'+f2(sp):U,nz(spChg)?`<b class="${cls(spChg)}">${pct(spChg,1)}</b> today`:'','#3B82F6')}
+  ${stile('Swap to even',even?'<b class="g">EVEN ✓</b>':(nz(prog)?`<b class="a">${prog.toFixed(0)}%</b>`:U),even?'back to even or better':(nz(need)?'needs +$'+need.toFixed(2)+' · even at $'+f2(be):''),'var(--a)')}
+ </div>`;
+ /* ===== REALIZED ===== */
+ const mrows=Object.entries(mons).reverse().map(([k,v])=>{const n=cl.filter(c=>c.closed.slice(0,7)===k).length;
+  return `<div class="mo n"><div class="lbl">${day(k+'-15').toLocaleDateString('en-US',{month:'short',year:'numeric'})} · ${n} closed</div><b class="${cls(v)}">${usd(v,1)}</b>${res?` <span class="m" style="font-size:12px">${pct(v/res*100)}</span>`:''}</div>`}).join('');
+ const realized=acc('realized','Realized',hasC?`${monShort} <b class="${cls(cm)}">${usd(cm,1)}</b> · YTD <b class="${cls(ytd)}">${usd(ytd,1)}</b>`:U,
+  `${row(monLong+' · wheel realized',hasC?val(cm,v=>usd(v,1)):U,hasC&&nz(cm)?Math.round(cm/GOAL*100)+'% of $'+GOAL.toLocaleString()+' monthly goal':'')}
+   ${row('Year to date · since Oct 1',hasC?val(ytd,v=>usd(v,1)):U,hasC?Math.round(ytd/(GOAL*months)*100)+'% of $'+(GOAL*months).toLocaleString()+' ('+months+' mo × $'+GOAL.toLocaleString()+')':'')}
+   <div class="lbl" style="margin-top:4px">By month</div><div class="strip">${mrows}</div>`);
+ /* ===== UNREALIZED ===== */
+ const openSub=sub('openopt','Open P&amp;L',P.length?P.length+' open option'+(P.length>1?'s':'')+' · reserved '+usd(res):'No open options',
+   P.length?val(openPL,v=>usd(v,1)):'<b class="m">$0</b>',
+   (P.length?posHtml+row('Reserved total',`<b>${usd(res)}</b>`):'<div class="empty">No open options</div>')+rdHtml);
+ // wheel lot drill-down
+ const byK={};W.forEach(a=>{if(nz(a.strike))byK[a.strike]=(byK[a.strike]||0)+(a.shares||0)});
+ const ccL=Object.keys(byK).map(Number).sort((x,y)=>x-y).map(k=>{const line=k*1.1,g=nz(sp)?line-sp:null;return {k,sh:byK[k],line,g}});
+ const ccHtml=ccL.length?ccL.map(c=>{const hit=nz(c.g)&&c.g<=0;const tag=nz(c.g)?(hit?'<span class="chip c-g">CC ZONE (~0.50Δ)</span>':'<span class="chip c-a">TOO EARLY FOR CC</span>'):'<span class="chip c-m">CC line UNKNOWN</span>';return row(c.sh.toLocaleString()+' sh · '+f2(c.k)+'P strike → CC line',val(c.line,f2,''),nz(c.g)?(hit?'spot '+pct(-c.g/sp*100)+' above it':'needs +$'+c.g.toFixed(2)+' (+'+(c.g/sp*100).toFixed(1)+'%)'):'')+'<div class="chips" style="margin:0 0 6px">'+tag+'</div>'}).join(''):'<div class="empty">CC lines UNKNOWN</div>';
+ const lotCard=(arr,title,subl,tk)=>{if(!arr.length)return '';const sh=sum(arr,a=>a.shares),cost=sum(arr,a=>a.basis*a.shares),okL=nz(sp),mv=okL?sp*sh:null,pl=okL?mv-cost:null,plp=okL&&cost?pl/cost*100:null;
+  return `<div class="card" style="border-color:${C[tk]}"><div class="top"><div class="tk" style="color:${C[tk]}">${title}<span>${sh.toLocaleString()} sh · ${subl}</span></div>
+   <div><div class="pl n ${cls(pl)}">${usd(pl,1)}</div><div class="lbl n" style="margin-top:2px">vs net cost <b class="${cls(plp)}" style="font-size:1.25em">${pct(plp,1)}</b></div></div></div>
+   <div class="grid n"><div><span class="lbl">Spot</span><b>${f2(sp)}</b></div><div><span class="lbl">Net cost / sh</span><b>${f2(cost/sh)}</b></div><div><span class="lbl">Mkt value</span><b>${usd(mv)}</b></div><div><span class="lbl">Cost (net)</span><b>${usd(cost)}</b></div></div></div>`};
+ const lotRows=arr=>arr.map(a=>{const pl=nz(sp)?(sp-a.basis)*a.shares:null;return `<div class="tx n"><div><b>${a.shares} sh · ${f2(a.strike)}P · ${md(a.assigned)}</b><br><span class="lbl" style="text-transform:none;letter-spacing:0;font-weight:500">basis ${f2(a.basis)} · put credit ${f2(a.credit)} · ${a.src||''}${a.note?' · '+a.note:''}</span></div><b class="${cls(pl)}">${usd(pl,1)}</b></div>`}).join('');
+ const wheelSub=sub('wheel','Wheel lot',wSh?wSh.toLocaleString()+' sh · net cost $'+f2(wB):'UNKNOWN',val(wUnr,v=>usd(v,1)),
+   (W.length?lotCard(W,'Wheel lot (assigned)','blended net '+f2(wB),'SPCX'):'<div class="empty">No wheel lot</div>')+
+   `<div class="sec"><span class="lbl">CC lines · +10% over original put strike · ~0.50Δ calls</span></div>`+ccHtml+
+   `<div class="sec" style="margin-top:6px"><span class="lbl">Lot detail · ${W.length} lots</span></div>`+lotRows(W));
+ const swapBar=`<div class="bar" style="width:100%;margin-top:2px"><i style="width:${nz(prog)?prog:0}%;background:${even?'var(--g)':'var(--a)'}"></i></div>`;
+ const swapSub=sub('swap','Merger swap',even?'<b class="g">BACK TO EVEN ✓</b>':(nz(prog)?prog.toFixed(0)+'% to even · needs +$'+(nz(need)?need.toFixed(2):'—')+'/sh':'progress UNKNOWN'),val(swapNet,v=>usd(v,1)),
+   `${row('Realized round trip',val(rt,v=>usd2(v,1)),sw0&&nz(sw0.realized_spcx)&&sw0.sold_tsla&&nz(sw0.sold_tsla.realized)?'SPCX '+usd2(sw0.realized_spcx,1)+' + TSLA '+usd2(sw0.sold_tsla.realized,1):'')}
     ${row('Swap-back lot · unrealized',val(bUnr,v=>usd2(v,1)),bSh?bSh.toLocaleString()+' sh @ $'+f2(bB):'')}
     ${row('Swap net',val(swapNet,v=>usd2(v,1)),'',1)}
-    <div class="sec" style="margin:10px 0 0"><span class="lbl">Swap back-to-even</span></div>
-    ${even?'<div class="chips" style="margin-bottom:4px"><span class="chip c-g">BACK TO EVEN ✓</span></div>':''}
+    <div class="sec" style="margin:8px 0 0"><span class="lbl">Swap back-to-even</span></div>
+    ${even?'<div class="chips"><span class="chip c-g">BACK TO EVEN ✓</span></div>':''}
     ${row('Break-even price',val(be,f2,''))}
     ${row('Spot',val(sp,f2,''))}
     ${even?row('Above even',nz(need)?`<b class="g">+$${Math.abs(need).toFixed(2)}/sh</b>`:U):row('Still needs',nz(need)?`<b class="r">+$${need.toFixed(2)}/sh</b>`:U,nz(need)?'+'+pct(need/sp*100).replace(/^[+−]/,''):'')}
-    <div class="bar" style="margin:8px 0 4px"><i style="width:${nz(prog)?prog:0}%;background:${even?'var(--g)':'var(--a)'}"></i></div>
-    <div class="lbl n" style="margin-bottom:6px">${nz(prog)?prog.toFixed(0)+'% of the way from the start point (−$'+Math.abs(rt).toLocaleString('en-US',{maximumFractionDigits:0})+') to even':'progress UNKNOWN'}</div></div>`;
-   const AL=`<div class="card prog" style="border-color:#8db8ff"><div class="ph"><span class="lbl">All-in · wheel + swap · since Sep 25</span></div>
-    ${row('Wheel total',val(wheelT,v=>usd2(v,1)))}
-    ${row('Merger swap net',val(swapNet,v=>usd2(v,1)))}
-    ${row('All-in total',val(allIn,v=>usd2(v,1)),'',1)}</div>`;
-   // since reset
-   const bl=D.progress_baseline,blOk=bl&&nz(bl.spcx_close)&&nz(bl.shares),sr=blOk&&nz(sp)?(sp-bl.spcx_close)*bl.shares:null;
-   const D1=`<div class="card prog" style="border-color:var(--a)"><div class="ph"><span class="lbl">Since reset${blOk?' · '+md(bl.date)+' close':''}</span></div>
-    ${row('P/L change',val(sr,v=>usd(v,1)),blOk?'baseline $'+bl.spcx_close.toFixed(2)+' × '+bl.shares.toLocaleString()+' sh'+(nz(sr)?' · '+pct((sp/bl.spcx_close-1)*100,1):''):'baseline UNKNOWN')}</div>`;
-   $('prog').innerHTML=WH+SW+AL+D1;}
-  const t0=today(),lim=new Date(t0.getTime()+45*864e5);
-  $('events').innerHTML=evs.filter(e=>day(e.date)>=t0&&day(e.date)<=lim).map(e=>`<div class="e" style="border-color:${C[e.tk]||'#888'}"><span class="d n">${md(e.date)}</span><span class="t">${e.tag}</span>${e.note?`<span class="chip ${e.note==='est'||e.note==='NET'||e.note==='reported'||e.note==='calc'?'c-a':'c-m'}">${e.note==='reported'?'rptd':e.note}</span>`:''}${e.exp?'<span class="chip c-m">exp</span>':''}</div>`).join('')||'<div class="lbl">No events in the next 45 days</div>';
- }
-render();
+    <div class="bar" style="margin:6px 0 2px"><i style="width:${nz(prog)?prog:0}%;background:${even?'var(--g)':'var(--a)'}"></i></div>
+    <div class="lbl n">${nz(prog)?prog.toFixed(0)+'% of the way from the start point (−$'+Math.abs(rt).toLocaleString('en-US',{maximumFractionDigits:0})+') to even':'progress UNKNOWN'}</div>
+    ${B.length?lotCard(B,'Swap-back lot (non-wheel)','bought '+[...new Set(B.map(a=>md(a.assigned)))].join(', ')+' @ '+f2(bB),'SPCX'):''}`,swapBar);
+ const unreal=acc('unreal','Unrealized',`Wheel <b class="${cls(wUnr)}">${usd(wUnr,1)}</b> · Swap net <b class="${cls(swapNet)}">${usd(swapNet,1)}</b>`,openSub+wheelSub+swapSub);
+ /* ===== ALL-IN ===== */
+ const allin=acc('allin','All-in progress',`All-in <b class="${cls(allIn)}">${usd(allIn,1)}</b> · Since reset <b class="${cls(sr)}">${usd(sr,1)}</b>`,
+  `<div class="card prog" style="border-color:var(--g)"><div class="ph"><span class="lbl">Wheel</span></div>
+    ${row('Option income (closed)',val(optInc,v=>usd2(v,1)))}
+    ${row('Wheel lot · unrealized',val(wUnr,v=>usd2(v,1)),nz(wB)?'basis $'+f2(wB)+(nz(sp)?' · spot $'+f2(sp):''):'')}
+    ${row('Wheel total',val(wheelT,v=>usd2(v,1)),'',1)}</div>
+   <div class="card prog" style="border-color:var(--a)"><div class="ph"><span class="lbl">Merger swap · non-wheel</span></div>
+    ${row('Realized round trip',val(rt,v=>usd2(v,1)))}
+    ${row('Swap-back lot · unrealized',val(bUnr,v=>usd2(v,1)))}
+    ${row('Swap net',val(swapNet,v=>usd2(v,1)),'',1)}</div>
+   <div class="card prog" style="border-color:#8db8ff">${row('All-in total · since Sep 25',val(allIn,v=>usd2(v,1)),'',1)}</div>
+   <div class="card prog" style="border-color:var(--a)"><div class="ph"><span class="lbl">Since reset${blOk?' · '+md(bl.date)+' close':''}</span></div>
+    ${row('P/L change',val(sr,v=>usd(v,1)),blOk?'baseline $'+bl.spcx_close.toFixed(2)+' × '+bl.shares.toLocaleString()+' sh'+(nz(sr)?' · '+pct((sp/bl.spcx_close-1)*100,1):''):'baseline UNKNOWN')}</div>`);
+ /* ===== QUICK LOOK ===== */
+ const qt=t=>{const m=mk[t]||{},a=m.atm,iv=a?a.iv:null,rk=m.rank??m.iv_rank,chg=nz(m.spot)&&nz(m.prev)?(m.spot/m.prev-1)*100:null;
+  const ref=t!=='SPCX'&&!P.some(x=>x.ticker===t)&&!(D.assigned||[]).some(x=>x.ticker===t);
+  return `<div class="qt" style="border-color:${C[t]}"><span class="lbl" style="color:${CT[t]}">${t}${ref?' · reference — not held':''}</span>
+   <span class="px n">${nz(m.spot)?'$'+f2(m.spot):U}</span><span class="n" style="font-size:17px;font-weight:800"><b class="${cls(chg)}">${pct(chg,1)}</b> <span class="m" style="font-weight:600">today</span></span>
+   <span class="lbl" style="margin-top:4px">ATM IV</span><span class="iv2 n ${nz(iv)&&iv<50?'a':''}">${nz(iv)?iv.toFixed(1)+'%':U}</span>
+   <div class="chips">${ref?'<span class="chip c-m">reference — not held</span>':''}${!ref&&nz(iv)&&iv<50?'<span class="chip c-a">PREF IV MISSED</span>':''}<span class="chip c-m">IV rank ${nz(rk)?rk:'—'}</span></div></div>`};
+ const ivS=(mk.SPCX||{}).atm,ivSv=ivS?ivS.iv:null;
+ const quick=acc('quick','Quick look',`SPCX ${nz(sp)?'$'+f2(sp):'UNKNOWN'} <b class="${cls(spChg)}">${pct(spChg,1)}</b> · IV ${nz(ivSv)?ivSv.toFixed(1)+'%':'UNKNOWN'}`,`<div class="ql">${qt('SPCX')}${qt('TSLA')}</div>`);
+ /* ===== UPCOMING ===== */
+ const t0=today(),lim=new Date(t0.getTime()+45*864e5);
+ const ue=evs.filter(e=>day(e.date)>=t0&&day(e.date)<=lim);
+ const upcoming=acc('upcoming','Upcoming dates',ue.length?`Next: ${md(ue[0].date)} ${ue[0].tag} · ${ue.length} in 45 days`:'No events in the next 45 days',
+  `<div class="lbl">Next 45 days · est/NET = tentative · calc = derived</div><div class="ev">`+(ue.map(e=>`<div class="e" style="border-color:${C[e.tk]||'#888'}"><span class="d n">${md(e.date)}</span><span class="t">${e.tag}</span>${e.note?`<span class="chip ${e.note==='est'||e.note==='NET'||e.note==='reported'||e.note==='calc'?'c-a':'c-m'}">${e.note==='reported'?'rptd':e.note}</span>`:''}${e.exp?'<span class="chip c-m">exp</span>':''}</div>`).join('')||'<div class="empty">No events in the next 45 days</div>')+'</div>');
+ /* ===== HISTORY & NOTES ===== */
+ const H=D.history||[],tx=[],used=new Set();
+ cl.forEach(c=>{const L=pc(c.type),leg=c.qty+'× '+c.strike+L+' '+md(c.exp);
+  tx.push({date:c.opened,type:'put_open',tk:c.ticker,seq:0,title:'Sold '+leg+' @ '+f2(c.credit),note:(c.opened_time?c.opened_time+' · ':'')+(nz(c.open_under)?c.ticker+' at '+f2(c.open_under):''),amt:usd(c.credit*100*c.qty,1)+' prem',ac:'g'});
+  if(c.outcome==='assigned')tx.push({date:c.closed,type:'assigned',tk:c.ticker,seq:2,title:leg+' assigned · '+(c.qty*100)+' sh',note:c.outcome_note||'',amt:'→ shares',ac:'a'});
+  else{const r=rz(c);const hi=H.findIndex((h,i)=>!used.has(i)&&h.date===c.closed&&h.tk===c.ticker&&hType(h)==='closed');if(hi>=0)used.add(hi);
+   tx.push({date:c.closed,type:'closed',tk:c.ticker,seq:2,title:'Bought to close '+leg+' @ '+f2(c.debit??c.close_debit),note:hi>=0?H[hi].note:(c.closed_time||''),amt:usd(r,1),ac:cls(r)})}});
+ const mtx=[];
+ H.forEach((h,i)=>{if(used.has(i))return;const t=hType(h);const o={date:h.date,type:t,tk:h.tk,seq:1,title:h.tag,note:h.note||''};if(t==='merger')mtx.push(o);else tx.push(o)});
+ tx.sort((a,b)=>b.date.localeCompare(a.date)||b.seq-a.seq);mtx.sort((a,b)=>b.date.localeCompare(a.date));
+ const groups={};tx.forEach(t=>{(groups[t.date.slice(0,7)]=groups[t.date.slice(0,7)]||[]).push(t)});
+ const histList=Object.keys(groups).sort().reverse().map(k=>{const mv=cl.filter(c=>c.closed.slice(0,7)===k&&c.outcome!=='assigned');const r=mv.reduce((s,c)=>s+rz(c),0);
+  return `<div class="mg"><div class="mgh"><b>${day(k+'-15').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><span class="lbl n">wheel realized <b class="${cls(r)}" style="font-size:15px">${usd(r,1)}</b></span></div>${groups[k].map(txRow).join('')}</div>`}).join('')||'<div class="empty">No history yet</div>';
+ const legend=['put_open','closed','assigned','stock','note'].map(t=>`<button type="button" class="fchip ${TY[t][1]}" data-f="${t}">${TY[t][0]}</button>`).join('');
+ const swCards=S.concat((D.merger_swaps||[]).filter(w=>!(w.status==='closed'||w.closed))).map(s=>{
+  const b=s.bought||{},tk=b.ticker||'TSLA',t=s.sold_tsla,closed=s.status==='closed'||s.closed;
+  const soldRows=(s.sold||[]).map(l=>`<div class="lbl" style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--tx)">${l.shares} ${l.ticker} · ${md(l.assigned)} ${f2(l.strike)}P lot · basis ${f2(l.basis)} · sold ${f2(l.price)} (${l.time}) · ${usd(l.realized,1)}</div>`).join('');
+  const tsp=(mk[tk]||{}).spot,ur=!closed&&nz(tsp)&&b.shares&&nz(s.combined_basis)?tsp*b.shares-s.combined_basis:null,head=closed?s.round_trip_pl:ur;
+  return `<div class="card" style="border-color:${C[tk]||'#888'}"><div class="top"><div class="tk" style="color:${C[tk]}">${tk} swap<span>${md(s.opened)}${closed?' → '+md(s.closed)+' · closed':' · open'}</span></div>
+   <div><div class="pl n ${cls(head)}">${usd2(head,1)}</div><div class="lbl n" style="margin-top:2px">${closed?'round trip':'unrealized'}</div></div></div>
+   <div class="grid n"><div><span class="lbl">Bought</span><b>${b.shares||'—'} ${tk} @ ${f2(b.price)}</b></div><div><span class="lbl">Sold</span><b>${t?t.shares+' @ '+f2(t.price):'—'}</b></div>
+   <div><span class="lbl">Combined basis</span><b>${usd2(s.combined_basis)}</b></div><div><span class="lbl">Basis / sh</span><b>${f2(s.basis_per_share)}</b></div>
+   <div><span class="lbl">Realized SPCX</span><b class="${cls(s.realized_spcx)}">${usd2(s.realized_spcx,1)}</b></div><div><span class="lbl">Realized ${tk}</span><b class="${cls(t&&t.realized)}">${t?usd2(t.realized,1):'—'}</b></div>
+   <div><span class="lbl">Extra cash used</span><b>${usd2(s.extra_cash)}</b></div><div><span class="lbl">SPCX proceeds</span><b>${usd2(s.spcx_proceeds)}</b></div>
+   <div><span class="lbl">Entry ratio</span><b>${nz(s.entry_ratio)?s.entry_ratio.toFixed(3):'—'}</b></div>${t?`<div><span class="lbl">TSLA proceeds</span><b>${usd2(t.proceeds)}</b></div>`:''}</div>
+   <div class="lbl">Sold legs · ${md(s.opened)}</div>${soldRows}
+   ${s.note&&!closed?`<div class="lbl nt">${s.note}</div>`:''}${s.close_note?`<div class="lbl nt" style="color:var(--tx)">${s.close_note}</div>`:''}</div>`}).join('');
+ const mergerSub=sub('merger','Merger swap · activity &amp; history',(D.merger_swaps||[]).length?(S.length?'closed · round trip '+usd(rt,1):'open')+' · '+mtx.length+' entries':'No merger swap','',
+   swCards+`<div class="sec"><span class="lbl">Merger history</span></div>`+(mtx.map(txRow).join('')||'<div class="empty">No merger history</div>'));
+ const latest=tx.concat(mtx).map(t=>t.date).sort().reverse()[0];
+ const hist=acc('history','History &amp; notes',`${tx.length+mtx.length} entries${latest?' · latest '+md(latest):''}`,
+  `<div class="lbl">Tap a type to filter · newest first · premium on assigned puts rolls into share basis, not income</div><div class="fl">${legend}</div><div id="hist-list" style="display:flex;flex-direction:column;gap:12px">${histList}</div>`+mergerSub);
+ /* ===== TAX NOTES ===== */
+ const taxItems=[];
+ const sw1=(D.merger_swaps||[])[0];
+ const tslaEnd=sw1&&sw1.sold_tsla&&(sw1.closed||sw1.sold_tsla.date)?addDays(sw1.closed||sw1.sold_tsla.date,30):null;
+ const spcxEnd=sw1&&sw1.opened?addDays(sw1.opened,30):null;
+ const left=e=>e?dte(e):null;
+ const win=(l,e,t)=>`<div class="card" style="border-color:var(--a)"><div class="lbl" style="color:var(--a)">${l}</div><div class="rowl"><b style="font-size:22px">${e?'through '+mdy(e):U}</b><span class="m n" style="font-size:15px">${nz(left(e))?(left(e)>=0?left(e)+' days left':'window ended'):''}${t?' · '+t:''}</span></div></div>`;
+ const tax=acc('tax','Tax notes',`TSLA no-rebuy thru ${tslaEnd?mdy(tslaEnd):'UNKNOWN'} · SPCX window thru ${spcxEnd?mdy(spcxEnd):'UNKNOWN'}`,
+  win('TSLA · do not rebuy (keeps the realized loss)',tslaEnd,'30 days after the TSLA sale')+
+  win('SPCX · wash-sale window after the Dec 1 loss sale',spcxEnd,'any SPCX bought inside it can defer that loss')+
+  (()=>{const n=[];(D.merger_swaps||[]).forEach(s=>{if(s.tax_note)n.push(['Wash sale · Dec 1 SPCX sale',s.tax_note]);if(s.tax_warn)n.push(['Wash-sale window',s.tax_warn]);if(s.collateral_note)n.push(['Collateral',s.collateral_note])});
+   (D.assigned||[]).forEach(a=>{if(/wash/i.test(a.note||''))n.push(['Lot · '+a.shares+' sh · '+md(a.assigned),a.note])});
+   return n.map(x=>`<div class="card" style="border-color:var(--line)"><div class="lbl" style="color:var(--a)">${x[0]}</div><div class="note">${x[1]}</div></div>`).join('')})()+
+  '<div class="chips"><span class="chip c-a">Confirm lot matching &amp; deferrals with your CPA</span></div>');
+ /* ===== assemble ===== */
+ $('app').innerHTML=strip+realized+unreal+allin+quick+upcoming+hist+tax;
+ applyFilter();
+ const r=D.refreshed_utc?new Date(D.refreshed_utc):null;
+ $('ts').textContent=r?r.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET':'—';
+}
+let _hashDone=false;
+function afterFirst(){if(_hashDone)return;_hashDone=true;if(/^#(history|tax|upcoming)$/.test(location.hash)){const el=$('s-'+location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView(),50)}}
+render();afterFirst();
 function postH(){try{window.parent.postMessage({wtHeight:document.body.scrollHeight},'*')}catch(e){}}
-addEventListener('load',postH);addEventListener('resize',postH);new ResizeObserver(postH).observe(document.body);setTimeout(postH,500);
+addEventListener('load',postH);addEventListener('resize',postH);if(window.ResizeObserver)new ResizeObserver(postH).observe(document.body);setTimeout(postH,500);
 // When hosted: try fresh data.json (falls back silently to embedded data when opened as file)
 if(location.protocol.startsWith('http')){
  const stamp=()=>{const t=new Date();$('chk').textContent='Checked '+t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
- const pull=()=>fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{DATA=j;render();postH();stamp()}).catch(()=>{});
+ let lastStr=JSON.stringify(DATA);
+ const pull=()=>fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{const s=JSON.stringify(j);if(s!==lastStr){lastStr=s;DATA=j;render();postH()}stamp()}).catch(()=>{});
  let lastTap=0;
  const hard=async()=>{
   try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(async r=>{try{await r.update()}catch(e){}return r.unregister()}))}}catch(e){}
