@@ -291,6 +291,35 @@
    "date": "2026-12-18",
    "tag": "Monthly expiry",
    "tk": "SPCX"
+  },
+  {
+   "date": "2027-01-02",
+   "tag": "TSLA Q4 deliveries",
+   "short": "deliveries",
+   "tk": "TSLA",
+   "note": "est",
+   "catalyst": true,
+   "src": "usual early-Jan release; unconfirmed"
+  },
+  {
+   "date": "2027-01-19",
+   "tag": "SPCX Q4/FY26 earnings (window Jan 19\u2013Feb 9)",
+   "short": "earnings",
+   "tk": "SPCX",
+   "note": "est",
+   "catalyst": true,
+   "time": "AMC expected",
+   "src": "Nasdaq cal est Jan 19; Wall St Horizon est Feb 9; unconfirmed (SpaceX gave 4 days notice for Q3)"
+  },
+  {
+   "date": "2027-01-27",
+   "tag": "TSLA Q4/FY26 earnings",
+   "short": "earnings",
+   "tk": "TSLA",
+   "note": "est",
+   "catalyst": true,
+   "time": "AMC expected",
+   "src": "calendar est (Theta, FN2); unconfirmed"
   }
  ],
  "market": {
@@ -320,7 +349,7 @@
   }
  },
  "refreshed_utc": "2026-12-11 21:00:00Z",
- "refreshed_run": "2026-12-11T22:47:31.546664+00:00",
+ "refreshed_run": "2026-12-11T22:54:30.548024+00:00",
  "redeploy": {
   "as_of": "2026-12-11 21:00:00",
   "candidate": {
