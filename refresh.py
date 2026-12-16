@@ -108,6 +108,11 @@ for t in tickers:
 ts = [v["ts"] for v in mk.values() if v.get("ts")]
 data["refreshed_utc"] = max(ts) + "Z" if ts else None
 data["refreshed_run"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+# Wheel-results chart: upsert today's point (live marks intraday, close after 4 PM). Earlier days are never rewritten.
+try:
+    import wheel_chart; wheel_chart.update(data)
+except Exception as e:
+    print("wheel_chart fail", e)
 (D / "data.json").write_text(json.dumps(data, indent=1))
 h = (D / "index-wt.html").read_text()
 h = re.sub(r'(<script id="wheel-data" type="application/json">).*?(</script>)',
